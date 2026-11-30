@@ -16,7 +16,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             @forelse($products as $product)
-            <a href="/tienda/producto/{{ $product['id'] }}" class="group bg-white rounded-xl border border-gray-100 hover:border-[#46A040]/30 hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden">
+            <a href="{{ route('store.product.show', $product['slug']) }}" class="group bg-white rounded-xl border border-gray-100 hover:border-[#46A040]/30 hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden">
                 <div class="relative aspect-[4/3] overflow-hidden bg-gray-50">
                     @if($product['badge'])
                     <div class="absolute top-3 left-3 z-10 bg-[#46A040] text-white text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-1 rounded-md shadow-md">{{ $product['badge'] }}</div>

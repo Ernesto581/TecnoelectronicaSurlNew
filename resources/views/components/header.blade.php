@@ -86,9 +86,12 @@
         </div>
 
         <div class="flex xl:hidden items-center gap-2 z-50">
-            <button @click="mobileOpen = false" :class="mobileOpen ? 'text-gray-800' : scrolled ? 'text-gray-800' : 'text-white'" class="md:hidden p-2 transition-colors relative">
+            <a href="{{ route('cart.index') }}" aria-label="Carrito" @click="mobileOpen = false" :class="mobileOpen ? 'text-gray-800' : scrolled ? 'text-gray-800' : 'text-white'" class="md:hidden p-2 transition-colors relative">
                 <x-icon name="shopping-cart" class="w-5 h-5" />
-            </button>
+                <template x-if="cartCount > 0">
+                    <span class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-[#46A040] text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 shadow-lg" x-text="cartCount > 99 ? '99+' : cartCount"></span>
+                </template>
+            </a>
             <button @click="mobileOpen = !mobileOpen" :class="mobileOpen ? 'border-gray-200 text-gray-800 bg-white' : scrolled ? 'border-gray-200 text-gray-800 bg-white' : 'border-white/20 text-white bg-white/10 backdrop-blur-md'" class="p-2 rounded-md border transition-colors">
                 <template x-if="mobileOpen">
                     <x-icon name="x" class="w-5 h-5" />
@@ -111,6 +114,12 @@
                 <a href="/quienes-somos" @click="mobileOpen = false" class="px-6 py-4 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-[#46A040] transition-colors border-b border-gray-100">Quiénes Somos</a>
                 <a href="/tienda" @click="mobileOpen = false" class="px-6 py-4 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-[#46A040] transition-colors border-b border-gray-100">Tienda</a>
                 <a href="/servicio-domicilio" @click="mobileOpen = false" class="px-6 py-4 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-[#46A040] transition-colors border-b border-gray-100">Servicio a Domicilio</a>
+                <a href="{{ route('cart.index') }}" @click="mobileOpen = false" class="px-6 py-4 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-[#46A040] transition-colors border-b border-gray-100">Carrito</a>
+                @auth
+                    <a href="{{ route('profile.edit') }}" @click="mobileOpen = false" class="px-6 py-4 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-[#46A040] transition-colors border-b border-gray-100">Mi cuenta</a>
+                @else
+                    <a href="{{ route('login') }}" @click="mobileOpen = false" class="px-6 py-4 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-[#46A040] transition-colors border-b border-gray-100">Iniciar sesión</a>
+                @endauth
             </div>
             <div class="p-6 bg-gray-50 border-t border-gray-100">
                 <a href="/contacto" @click="mobileOpen = false" class="block w-full text-center px-6 py-3.5 bg-[#46A040] text-white font-bold rounded-md">Contáctenos</a>
