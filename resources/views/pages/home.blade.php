@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="flex flex-col gap-16">
-    <x-hero-carousel />
+    <x-hero />
     <x-featured-categories />
     <section class="container mx-auto px-4">
         <div class="text-center mb-10">
