@@ -17,7 +17,7 @@ if (!isset($categories) || $categories->isEmpty()) {
                 <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 tracking-tight">Explora Nuestras Categorías</h2>
                 <p class="mt-4 text-lg text-gray-600">Desde tecnología de punta hasta los suministros diarios que necesitas. Descubre nuestra variada oferta de productos y servicios.</p>
             </div>
-            <a href="/tienda" class="group flex items-center gap-2 text-[#46A040] font-semibold hover:text-[#3d8c38] transition-colors">
+            <a href="/tienda" class="group flex items-center gap-2 text-brand font-semibold hover:text-brand-700 transition-colors">
                 Ver todas las categorías
                 <x-icon name="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -47,7 +47,7 @@ if (!isset($categories) || $categories->isEmpty()) {
                         <p class="text-white/80 font-medium mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 h-0 group-hover:h-auto overflow-hidden">Explora productos en {{ $cat->name }}</p>
                     </div>
                     <div class="absolute bottom-6 left-8 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-200 translate-y-4 group-hover:translate-y-0">
-                        <span class="flex items-center gap-2 text-[#4CAF50] font-bold text-sm uppercase tracking-wider">Explorar catálogo <x-icon name="arrow-right" class="w-4 h-4" /></span>
+                        <span class="flex items-center gap-2 text-brand font-bold text-sm uppercase tracking-wider">Explorar catálogo <x-icon name="arrow-right" class="w-4 h-4" /></span>
                     </div>
                 </div>
             </div>

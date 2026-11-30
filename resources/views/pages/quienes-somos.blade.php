@@ -5,7 +5,7 @@
     <img src="https://picsum.photos/seed/companyvision/1920/600" alt="Visión de la Empresa" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" />
     <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
     <div class="relative z-10 max-w-[1600px] mx-auto px-4 md:px-8 text-center pt-8">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-6">Quiénes <span class="text-[#46A040]">Somos</span></h1>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-6">Quiénes <span class="text-brand">Somos</span></h1>
         <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">Descubre la solución definitiva para todas tus necesidades tecnológicas. Somos tu aliado confiable en venta, reparación y asesoramiento experto.</p>
     </div>
 </div>
@@ -14,7 +14,7 @@
     <div class="max-w-[1200px] mx-auto px-4 md:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
             <div>
-                <h2 class="text-[#46A040] font-bold tracking-wider uppercase text-sm mb-3">Nuestra Propuesta</h2>
+                <h2 class="text-brand font-bold tracking-wider uppercase text-sm mb-3">Nuestra Propuesta</h2>
                 <h3 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mb-6 tracking-tight">Soluciones tecnológicas con compromiso y excelencia</h3>
                 <div class="text-lg text-gray-600 leading-relaxed">
                     <p>Descubre la solución definitiva para todas tus necesidades tecnológicas con TecnoElectrónica SURL. Somos tu aliado confiable en la venta y reparación de equipos de computación. TecnoElectrónica SURL te ofrece diagnósticos precisos, reparaciones eficientes y asesoramiento experto para que vuelvas al trabajo sin demoras. Confía en nosotros para mantener tu tecnología en perfectas condiciones, asegurar tu productividad y proporcionarte la mejor experiencia posible. ¡Tu satisfacción es nuestra prioridad!</p>
@@ -39,7 +39,7 @@
                 @foreach($values as $value)
                 <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-all text-center group">
                     <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm border border-gray-100 group-hover:scale-110 transition-transform">
-                        <x-icon name="{{ $value->icon }}" class="w-8 h-8 text-[#46A040]" />
+                        <x-icon name="{{ $value->icon }}" class="w-8 h-8 text-brand" />
                     </div>
                     <h4 class="text-xl font-bold text-gray-900 mb-3">{{ $value->title }}</h4>
                     <p class="text-gray-600">{{ $value->desc }}</p>
@@ -50,7 +50,7 @@
 
         <div class="mt-16 text-center">
             <a href="{{ route('store.index') }}"
-               class="inline-flex px-8 py-4 bg-[#46A040] text-white font-bold rounded-full hover:bg-[#3d8c38] transition-colors shadow-md shadow-[#46A040]/20">
+               class="inline-flex px-8 py-4 bg-brand text-white font-bold rounded-full hover:bg-brand-700 transition-colors shadow-md shadow-brand/20">
                 Explorar tienda
             </a>
         </div>

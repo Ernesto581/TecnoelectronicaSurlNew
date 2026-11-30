@@ -30,10 +30,10 @@
         @if ($currentRating > 0)
             <div>
                 <textarea name="comment" rows="2" placeholder="Cuéntanos tu experiencia con este producto..."
-                          class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] resize-none">{{ old('comment', $userReview->comment ?? '') }}</textarea>
+                          class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand resize-none">{{ old('comment', $userReview->comment ?? '') }}</textarea>
             </div>
             <button type="submit"
-                    class="px-4 py-2 text-sm font-semibold text-white bg-[#46A040] rounded-xl hover:bg-[#3d8c38] transition-colors">
+                    class="px-4 py-2 text-sm font-semibold text-white bg-brand rounded-xl hover:bg-brand-700 transition-colors">
                 Enviar reseña
             </button>
         @endif

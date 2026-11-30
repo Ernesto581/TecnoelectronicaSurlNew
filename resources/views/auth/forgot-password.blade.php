@@ -18,16 +18,16 @@
 
                 <div>
                     <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Correo electrónico</label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none text-sm @error('email') border-red-300 bg-red-50 @enderror" placeholder="tu@email.com" required autofocus />
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand focus:border-transparent outline-none text-sm @error('email') border-red-300 bg-red-50 @enderror" placeholder="tu@email.com" required autofocus />
                     @error('email') <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p> @enderror
                 </div>
 
-                <button type="submit" class="w-full py-3 bg-[#46A040] text-white font-semibold rounded-xl hover:bg-[#3d8c38] transition-colors shadow-sm">Enviar enlace</button>
+                <button type="submit" class="w-full py-3 bg-brand text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors shadow-sm">Enviar enlace</button>
             </form>
         </div>
 
         <p class="text-sm text-gray-500 text-center mt-6">
-            <a href="{{ route('login') }}" class="text-[#46A040] font-semibold hover:underline">Volver al inicio de sesión</a>
+            <a href="{{ route('login') }}" class="text-brand font-semibold hover:underline">Volver al inicio de sesión</a>
         </p>
     </div>
 </div>

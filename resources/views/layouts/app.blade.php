@@ -31,11 +31,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Figtree:wght@400;500;600;700;900&family=Space+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;900&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
     
-    <link rel="stylesheet" href="/build/assets/app-B9iMALHm.css" />
-    <script type="module" src="/build/assets/app-BvRk9kiK.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="/build/assets/app-Dxisqvbn.css" />
+    <script type="module" src="/build/assets/app-CiglKQh9.js"></script>
 
     <script type="application/ld+json">
     {

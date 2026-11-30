@@ -4,7 +4,7 @@
 <div class="min-h-screen bg-gray-50 pt-28">
     <div class="max-w-[700px] mx-auto px-4 md:px-8 py-10">
         <div class="mb-8">
-            <a href="{{ route('categories.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-4">
+            <a href="{{ route('categories.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-4">
                 <x-icon name="chevron-left" class="w-4 h-4" />
                 Volver a categorías
             </a>
@@ -19,7 +19,7 @@
                 <div>
                     <label for="name" class="block text-sm font-semibold text-gray-900 mb-2">Nombre <span class="text-red-500">*</span></label>
                     <input type="text" name="name" id="name" value="{{ old('name') }}"
-                           class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('name') border-red-300 @enderror"
+                           class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('name') border-red-300 @enderror"
                            required maxlength="255" />
                     <p class="text-xs text-gray-400 mt-1">El slug se generará automáticamente.</p>
                     @error('name')
@@ -30,7 +30,7 @@
                 <div>
                     <label for="description" class="block text-sm font-semibold text-gray-900 mb-2">Descripción</label>
                     <textarea name="description" id="description" rows="3"
-                              class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('description') border-red-300 @enderror">{{ old('description') }}</textarea>
+                              class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('description') border-red-300 @enderror">{{ old('description') }}</textarea>
                     @error('description')
                         <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                     @enderror
@@ -39,7 +39,7 @@
                 <div>
                     <label for="image" class="block text-sm font-semibold text-gray-900 mb-2">Imagen</label>
                     <input type="file" name="image" id="image" accept="image/*"
-                           class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#ecf8ef] file:text-[#46A040] hover:file:bg-[#d9f2da] @error('image') border-red-300 @enderror" />
+                           class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand hover:file:bg-brand-100 @error('image') border-red-300 @enderror" />
                     @error('image')
                         <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                     @enderror
@@ -49,7 +49,7 @@
             <div class="mt-8 flex items-center gap-6 border-t border-gray-100 pt-6">
                 <label class="flex items-center gap-2 cursor-pointer">
                     <input type="hidden" name="is_active" value="0" />
-                    <input type="checkbox" name="is_active" value="1" @checked(old('is_active', true)) class="rounded border-gray-300 text-[#46A040] focus:ring-[#46A040]" />
+                    <input type="checkbox" name="is_active" value="1" @checked(old('is_active', true)) class="rounded border-gray-300 text-brand focus:ring-brand" />
                     <span class="text-sm font-medium text-gray-700">Activa</span>
                 </label>
             </div>
@@ -60,7 +60,7 @@
                     Cancelar
                 </a>
                 <button type="submit"
-                        class="px-6 py-3 text-sm font-semibold text-white bg-[#46A040] rounded-full hover:bg-[#3d8c38] transition-colors">
+                        class="px-6 py-3 text-sm font-semibold text-white bg-brand rounded-full hover:bg-brand-700 transition-colors">
                     Crear categoría
                 </button>
             </div>

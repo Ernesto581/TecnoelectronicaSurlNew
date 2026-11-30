@@ -5,7 +5,7 @@
     <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-10">
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-2">
+                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-2">
                     <x-icon name="chevron-left" class="w-4 h-4" />
                     Volver al perfil
                 </a>
@@ -27,9 +27,9 @@
                 @endif
                 <input type="text" name="search" value="{{ request('search') }}"
                        placeholder="Buscar por #ID o nombre de cliente..."
-                       class="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040]" />
+                       class="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
                 <button type="submit"
-                        class="px-4 py-2 text-sm font-semibold text-white bg-[#46A040] rounded-xl hover:bg-[#3d8c38] transition-colors">
+                        class="px-4 py-2 text-sm font-semibold text-white bg-brand rounded-xl hover:bg-brand-700 transition-colors">
                     Buscar
                 </button>
                 @if (request('search'))
@@ -45,13 +45,13 @@
         <div class="mb-6 flex flex-wrap gap-2">
             <a href="{{ route('orders.index') }}"
                class="px-4 py-2 rounded-full text-sm font-semibold transition-colors
-                      {{ !request('status') ? 'bg-[#46A040] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
+                      {{ !request('status') ? 'bg-brand text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
                 Todos
             </a>
             @foreach ($statuses as $status)
                 <a href="{{ route('orders.index', ['status' => $status->value]) }}"
                    class="px-4 py-2 rounded-full text-sm font-semibold transition-colors
-                          {{ request('status') === $status->value ? 'bg-[#46A040] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
+                          {{ request('status') === $status->value ? 'bg-brand text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50' }}">
                     {{ $status->label() }}
                 </a>
             @endforeach
@@ -117,7 +117,7 @@
                                     </span>
                                 </td>
                                 <td class="py-4 px-6">
-                                    <span class="font-semibold text-[#046b22]">${{ number_format($order->total, 2) }}</span>
+                                    <span class="font-semibold text-brand-800">${{ number_format($order->total, 2) }}</span>
                                 </td>
                                 <td class="py-4 px-6">
                                     <div class="flex items-center justify-end gap-2">

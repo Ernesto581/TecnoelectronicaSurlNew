@@ -6,7 +6,7 @@
 
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-2">
+                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-2">
                     <x-icon name="chevron-left" class="w-4 h-4" />
                     Volver al perfil
                 </a>
@@ -87,7 +87,7 @@
                                     <x-modal name="view-message-{{ $msg->id }}" focusable>
                                         <div class="p-6">
                                             <h2 class="text-lg font-semibold text-gray-900 mb-2">{{ $msg->name }}</h2>
-                                            <a href="mailto:{{ $msg->email }}" class="text-sm text-[#46A040] font-medium hover:underline">{{ $msg->email }}</a>
+                                            <a href="mailto:{{ $msg->email }}" class="text-sm text-brand font-medium hover:underline">{{ $msg->email }}</a>
                                             <p class="mt-4 text-gray-700 leading-relaxed">{{ $msg->message }}</p>
                                             <p class="mt-4 text-xs text-gray-400">{{ $msg->created_at->isoFormat('LL [a las] HH:mm') }}</p>
                                             <div class="mt-6 flex justify-end">

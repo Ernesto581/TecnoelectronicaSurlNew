@@ -6,10 +6,10 @@
         <img src="/domicilio.png" alt="Servicio a Domicilio" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" />
         <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
         <div class="relative z-10 max-w-[1600px] mx-auto px-4 md:px-8 text-center pt-8">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-6">De la tienda <br />a tu casa, <span class="text-[#46A040]">sin estrés</span></h1>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-6">De la tienda <br />a tu casa, <span class="text-brand">sin estrés</span></h1>
             <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">Olvídate de las preocupaciones. Nosotros coordinamos todo para que tu pedido llegue fresco y a tiempo, directo a tu puerta.</p>
             <div class="mt-10">
-                <a href="/tienda" class="inline-flex items-center gap-2 px-8 py-4 bg-[#46A040] text-white font-semibold rounded-full hover:bg-[#3d8c38] transition-colors shadow-lg shadow-[#46A040]/30">Ver Productos <x-icon name="arrow-right" class="w-4 h-4" /></a>
+                <a href="/tienda" class="inline-flex items-center gap-2 px-8 py-4 bg-brand text-white font-semibold rounded-full hover:bg-brand-700 transition-colors shadow-lg shadow-brand/30">Ver Productos <x-icon name="arrow-right" class="w-4 h-4" /></a>
             </div>
         </div>
     </div>
@@ -31,8 +31,8 @@
                 @endphp
                 @foreach($steps as $step)
                 <div class="relative group bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-lg transition-all duration-300">
-                    <div class="w-16 h-16 rounded-2xl bg-[#ecf8ef] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                        <x-icon name="{{ $step->icon }}" class="w-8 h-8 text-[#46A040]" />
+                    <div class="w-16 h-16 rounded-2xl bg-brand-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <x-icon name="{{ $step->icon }}" class="w-8 h-8 text-brand" />
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ $step->title }}</h3>
                     <p class="text-gray-600 leading-relaxed">{{ $step->desc }}</p>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
                     <div class="flex items-center gap-3 mb-6">
-                        <x-icon name="map-pin" class="w-6 h-6 text-[#46A040]" />
+                        <x-icon name="map-pin" class="w-6 h-6 text-brand" />
                         <h3 class="text-xl font-bold text-gray-900">Restricciones por Municipio</h3>
                     </div>
                     <ul class="space-y-4">
@@ -71,7 +71,7 @@
                         @endphp
                         @foreach($zonas as $zona)
                         <li class="flex items-start gap-3">
-                            <span class="mt-1.5 w-2 h-2 rounded-full bg-[#46A040] flex-shrink-0"></span>
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-brand flex-shrink-0"></span>
                             <span class="text-gray-600">{{ $zona }}</span>
                         </li>
                         @endforeach
@@ -89,16 +89,16 @@
             </div>
             <div class="max-w-2xl mx-auto">
                 <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 text-center">
-                    <x-icon name="clock" class="w-10 h-10 text-[#46A040] mx-auto mb-4" />
+                    <x-icon name="clock" class="w-10 h-10 text-brand mx-auto mb-4" />
                     <h3 class="text-xl font-bold text-gray-900 mb-6">Ventana de Entrega</h3>
                     <div class="space-y-4">
                         <div class="flex items-center justify-center gap-3 text-gray-700">
-                            <x-icon name="check-circle" class="w-5 h-5 text-[#46A040]" />
+                            <x-icon name="check-circle" class="w-5 h-5 text-brand" />
                             <span class="font-semibold">Lunes a Viernes:</span>
                             <span>8:00 AM – 7:00 PM</span>
                         </div>
                         <div class="flex items-center justify-center gap-3 text-gray-700">
-                            <x-icon name="check-circle" class="w-5 h-5 text-[#46A040]" />
+                            <x-icon name="check-circle" class="w-5 h-5 text-brand" />
                             <span class="font-semibold">Sábados:</span>
                             <span>8:00 AM – 2:00 PM</span>
                         </div>

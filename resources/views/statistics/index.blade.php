@@ -5,7 +5,7 @@
     <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-10">
 
         <div class="mb-8">
-            <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-2">
+            <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-2">
                 <x-icon name="chevron-left" class="w-4 h-4" />
                 Volver al perfil
             </a>
@@ -17,7 +17,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
                 <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Ingresos del mes</p>
-                <p class="text-2xl font-bold text-[#046b22]">${{ number_format($kpis['revenue_month'], 2) }}</p>
+                <p class="text-2xl font-bold text-brand-800">${{ number_format($kpis['revenue_month'], 2) }}</p>
             </div>
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
                 <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Pedidos pendientes</p>
@@ -25,7 +25,7 @@
             </div>
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
                 <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Productos activos</p>
-                <p class="text-2xl font-bold text-[#046b22]">{{ $kpis['active_products'] }}</p>
+                <p class="text-2xl font-bold text-brand-800">{{ $kpis['active_products'] }}</p>
             </div>
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
                 <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Clientes nuevos</p>
@@ -71,7 +71,7 @@
                             <tr class="border-b border-gray-50">
                                 <td class="py-2 text-gray-700">{{ $p['name'] }}</td>
                                 <td class="py-2 text-right font-semibold">{{ $p['quantity'] }}</td>
-                                <td class="py-2 text-right text-[#046b22] font-semibold">${{ number_format($p['revenue'], 2) }}</td>
+                                <td class="py-2 text-right text-brand-800 font-semibold">${{ number_format($p['revenue'], 2) }}</td>
                             </tr>
                         @empty
                             <tr><td colspan="3" class="py-4 text-center text-gray-400">Sin datos</td></tr>
@@ -94,7 +94,7 @@
                             <tr class="border-b border-gray-50">
                                 <td class="py-2 text-gray-700">{{ $c['name'] }}</td>
                                 <td class="py-2 text-right">{{ $c['orders'] }}</td>
-                                <td class="py-2 text-right text-[#046b22] font-semibold">${{ number_format($c['total'], 2) }}</td>
+                                <td class="py-2 text-right text-brand-800 font-semibold">${{ number_format($c['total'], 2) }}</td>
                             </tr>
                         @empty
                             <tr><td colspan="3" class="py-4 text-center text-gray-400">Sin datos</td></tr>

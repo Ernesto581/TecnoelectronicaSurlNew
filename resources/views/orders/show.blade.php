@@ -6,7 +6,7 @@
 
         <div class="mb-8 flex items-center justify-between flex-wrap gap-4">
             <div>
-                <a href="{{ route('orders.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-4">
+                <a href="{{ route('orders.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-4">
                     <x-icon name="chevron-left" class="w-4 h-4" />
                     Volver a pedidos
                 </a>
@@ -107,7 +107,7 @@
                             @method('PATCH')
 
                             <select name="status"
-                                    class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040]">
+                                    class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
                                 <option value="">Seleccionar estado...</option>
                                 @foreach (App\Enums\OrderStatus::cases() as $s)
                                     @if ($s !== App\Enums\OrderStatus::Cart && $s !== $order->status)
@@ -117,7 +117,7 @@
                             </select>
 
                             <button type="submit"
-                                    class="w-full px-4 py-3 text-sm font-semibold text-white bg-[#46A040] rounded-xl hover:bg-[#3d8c38] transition-colors">
+                                    class="w-full px-4 py-3 text-sm font-semibold text-white bg-brand rounded-xl hover:bg-brand-700 transition-colors">
                                 Actualizar estado
                             </button>
                         </form>

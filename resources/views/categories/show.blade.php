@@ -5,7 +5,7 @@
     <div class="max-w-[900px] mx-auto px-4 md:px-8 py-10">
 
         <div class="mb-6 flex items-center justify-between">
-            <a href="{{ route('categories.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors">
+            <a href="{{ route('categories.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors">
                 <x-icon name="chevron-left" class="w-4 h-4" />
                 Volver a categorías
             </a>

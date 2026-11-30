@@ -4,7 +4,7 @@
 
             <div class="lg:w-1/2">
                 <div>
-                    <h2 class="text-[#46A040] font-bold tracking-wider uppercase text-sm mb-3">
+                    <h2 class="text-brand font-bold tracking-wider uppercase text-sm mb-3">
                         Nuestra Empresa
                     </h2>
 
@@ -20,22 +20,22 @@
 
                     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
                         <li class="flex items-center gap-3">
-                            <x-icon name="check-circle" class="w-5 h-5 text-[#46A040] flex-shrink-0" />
+                            <x-icon name="check-circle" class="w-5 h-5 text-brand flex-shrink-0" />
                             <span class="text-gray-800 font-medium">Soporte técnico especializado</span>
                         </li>
 
                         <li class="flex items-center gap-3">
-                            <x-icon name="check-circle" class="w-5 h-5 text-[#46A040] flex-shrink-0" />
+                            <x-icon name="check-circle" class="w-5 h-5 text-brand flex-shrink-0" />
                             <span class="text-gray-800 font-medium">Envíos y entregas seguras</span>
                         </li>
 
                         <li class="flex items-center gap-3">
-                            <x-icon name="check-circle" class="w-5 h-5 text-[#46A040] flex-shrink-0" />
+                            <x-icon name="check-circle" class="w-5 h-5 text-brand flex-shrink-0" />
                             <span class="text-gray-800 font-medium">Catálogo altamente diversificado</span>
                         </li>
 
                         <li class="flex items-center gap-3">
-                            <x-icon name="check-circle" class="w-5 h-5 text-[#46A040] flex-shrink-0" />
+                            <x-icon name="check-circle" class="w-5 h-5 text-brand flex-shrink-0" />
                             <span class="text-gray-800 font-medium">Garantía en todos los equipos</span>
                         </li>
                     </ul>
@@ -49,7 +49,7 @@
                         <div class="w-px h-12 bg-gray-200"></div>
 
                         <div>
-                            <p class="text-4xl font-black text-[#46A040] mb-1">5+</p>
+                            <p class="text-4xl font-black text-brand mb-1">5+</p>
                             <p class="text-sm text-gray-500 font-medium">Áreas Especializadas</p>
                         </div>
                     </div>

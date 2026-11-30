@@ -5,7 +5,7 @@
     <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-10">
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-2">
+                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-2">
                     <x-icon name="chevron-left" class="w-4 h-4" />
                     Volver al perfil
                 </a>
@@ -24,21 +24,21 @@
         <form method="GET" action="{{ route('users.index') }}" class="mb-6 flex flex-col sm:flex-row gap-3">
             <input type="text" name="search" value="{{ request('search') }}"
                    placeholder="Buscar por nombre o email..."
-                   class="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040]" />
+                   class="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
             <select name="rol"
-                    class="w-36 py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none">
+                    class="w-36 py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none">
                 <option value="">Todos los roles</option>
                 <option value="admin" {{ request('rol') === 'admin' ? 'selected' : '' }}>Administrador</option>
                 <option value="customer" {{ request('rol') === 'customer' ? 'selected' : '' }}>Cliente</option>
             </select>
             <select name="status"
-                    class="w-36 py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none">
+                    class="w-36 py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none">
                 <option value="">Todos</option>
                 <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Activos</option>
                 <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inactivos</option>
             </select>
             <button type="submit"
-                    class="px-4 py-2 text-sm font-semibold text-white bg-[#46A040] rounded-xl hover:bg-[#3d8c38] transition-colors">
+                    class="px-4 py-2 text-sm font-semibold text-white bg-brand rounded-xl hover:bg-brand-700 transition-colors">
                 Filtrar
             </button>
             @if (request('search') || request('rol') || request('status'))
@@ -74,8 +74,8 @@
                             <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors {{ $userItem->is_active ? '' : 'opacity-60' }}">
                                 <td class="py-4 px-6">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-full bg-[#ecf8ef] flex items-center justify-center shrink-0">
-                                            <span class="text-sm font-bold text-[#46A040]">{{ strtoupper(substr($userItem->name, 0, 1)) }}</span>
+                                        <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center shrink-0">
+                                            <span class="text-sm font-bold text-brand">{{ strtoupper(substr($userItem->name, 0, 1)) }}</span>
                                         </div>
                                         <div>
                                             <p class="font-semibold text-gray-900">{{ $userItem->name }}</p>
@@ -86,7 +86,7 @@
                                 <td class="py-4 px-6 text-gray-600">{{ $userItem->email }}</td>
                                 <td class="py-4 px-6">
                                     @if ($userItem->isAdmin())
-                                        <span class="inline-flex items-center rounded-full bg-[#ecf8ef] px-3 py-1 text-xs font-semibold text-[#23612d]">Administrador</span>
+                                        <span class="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-900">Administrador</span>
                                     @else
                                         <span class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">Cliente</span>
                                     @endif

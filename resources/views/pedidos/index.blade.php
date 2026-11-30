@@ -73,7 +73,7 @@
             <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-12 text-center">
                 <x-icon name="package-check" class="w-12 h-12 text-gray-200 mx-auto mb-3" />
                 <p class="text-gray-500">Aún no has realizado ningún pedido.</p>
-                <a href="{{ route('store.index') }}" class="inline-flex mt-4 px-5 py-2.5 bg-[#46A040] text-white text-sm font-semibold rounded-full hover:bg-[#3d8c38] transition-colors">
+                <a href="{{ route('store.index') }}" class="inline-flex mt-4 px-5 py-2.5 bg-brand text-white text-sm font-semibold rounded-full hover:bg-brand-700 transition-colors">
                     Ir a la tienda
                 </a>
             </div>

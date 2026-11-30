@@ -4,7 +4,7 @@
 <div class="min-h-screen bg-gray-50 pt-28">
     <div class="max-w-[1200px] mx-auto px-4 md:px-8 py-10">
         <div class="mb-6 flex items-center justify-between">
-            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors">
+            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors">
                 <x-icon name="chevron-left" class="w-4 h-4" />
                 Volver a productos
             </a>
@@ -50,7 +50,7 @@
                     </div>
                 @endif
                 @if ($product->badge)
-                    <div class="absolute top-4 left-4 z-10 bg-[#46A040] text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+                    <div class="absolute top-4 left-4 z-10 bg-brand text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
                         {{ $product->badge->value }}
                     </div>
                 @endif
@@ -65,7 +65,7 @@
                 </div>
 
                 <div class="flex items-baseline gap-3">
-                    <span class="text-3xl font-bold text-[#046b22]">${{ number_format($product->price, 2) }}</span>
+                    <span class="text-3xl font-bold text-brand-800">${{ number_format($product->price, 2) }}</span>
                     @if ($product->original_price && $product->original_price > $product->price)
                         <span class="text-lg text-gray-400 line-through">${{ number_format($product->original_price, 2) }}</span>
                         <span class="text-sm font-semibold text-red-600">-{{ $product->discount_percentage }}%</span>

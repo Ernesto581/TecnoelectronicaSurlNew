@@ -18,7 +18,7 @@
             <div class="space-y-4">
                 <form method="POST" action="{{ route('verification.send') }}">
                     @csrf
-                    <button type="submit" class="w-full py-3 bg-[#46A040] text-white font-semibold rounded-xl hover:bg-[#3d8c38] transition-colors shadow-sm">Reenviar correo de verificación</button>
+                    <button type="submit" class="w-full py-3 bg-brand text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors shadow-sm">Reenviar correo de verificación</button>
                 </form>
 
                 <form method="POST" action="{{ route('logout') }}">

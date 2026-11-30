@@ -22,7 +22,7 @@
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-4">Nuestra Tienda</h1>
             <p class="text-lg text-gray-300 max-w-xl mx-auto mb-8 leading-relaxed">Explora nuestra amplia variedad de productos y encuentra lo que necesitas</p>
             <div class="relative max-w-lg mx-auto">
-                <input type="text" x-model="searchQuery" placeholder="Buscar en el inventario..." class="w-full px-5 py-4 bg-white border border-white/20 rounded-2xl focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none text-sm transition-all placeholder:text-gray-400 shadow-lg" />
+                <input aria-label="Buscar productos" type="text" x-model="searchQuery" placeholder="Buscar en el inventario..." class="w-full px-5 py-4 bg-white border border-white/20 rounded-2xl focus:ring-2 focus:ring-brand focus:border-transparent outline-none text-sm transition-all placeholder:text-gray-500 shadow-lg" />
             </div>
         </div>
     </div>
@@ -38,8 +38,8 @@
                 <template x-for="cat in ['Todos', ...categories.map(c => c.name)]" :key="cat">
                     <button @click="activeCategory = cat"
                         :class="activeCategory === cat
-                            ? 'bg-[#46A040] text-white ring-1 ring-[#46A040]'
-                            : 'bg-white text-gray-600 border border-gray-200 hover:border-[#46A040] hover:text-[#46A040]'"
+                            ? 'bg-brand text-white ring-1 ring-brand'
+                            : 'bg-white text-gray-600 border border-gray-200 hover:border-brand hover:text-brand'"
                         class="shrink-0 px-4 py-2 rounded-lg text-xs font-semibold font-mono uppercase tracking-wider transition-all flex items-center gap-1.5">
                         <span :class="activeCategory === cat ? 'bg-white' : 'bg-gray-300'" class="w-1.5 h-1.5 rounded-full shrink-0"></span>
                         <span x-text="cat"></span>
@@ -52,30 +52,30 @@
                     <p class="text-xs text-gray-500 font-medium">Productos <span class="font-bold text-gray-900" x-text="filteredProducts.length"></span></p>
                     
                     <div class="flex items-center gap-2 bg-gray-50 rounded-xl border border-gray-100 px-3 py-1.5">
-                        <span class="text-[10px] font-mono font-semibold text-gray-400 uppercase tracking-wider">Precio:</span>
+                        <span class="text-xs font-mono font-semibold text-gray-500 uppercase tracking-wider">Precio:</span>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-xs text-gray-400 font-mono">$</span>
+                            <span class="text-xs text-gray-500 font-mono">$</span>
                             <input 
                                 type="number" 
                                 min="0" 
-                                x-model.number="minPrice" 
+                                x-model.number="minPrice" aria-label="Precio mínimo" 
                                 placeholder="M&iacute;n" 
-                                class="w-16 px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-mono font-bold text-gray-900 outline-none focus:border-[#46A040] focus:ring-1 focus:ring-[#46A040] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                class="w-16 px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-mono font-bold text-gray-900 outline-none focus:border-brand focus:ring-1 focus:ring-brand [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                             />
                             <span class="text-xs text-gray-300 font-mono">&ndash;</span>
-                            <span class="text-xs text-gray-400 font-mono">$</span>
+                            <span class="text-xs text-gray-500 font-mono">$</span>
                             <input 
                                 type="number" 
                                 min="0" 
-                                x-model.number="maxPrice" 
+                                x-model.number="maxPrice" aria-label="Precio máximo"
                                 placeholder="M&aacute;x" 
-                                class="w-16 px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-mono font-bold text-gray-900 outline-none focus:border-[#46A040] focus:ring-1 focus:ring-[#46A040] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                class="w-16 px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-mono font-bold text-gray-900 outline-none focus:border-brand focus:ring-1 focus:ring-brand [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                             />
                         </div>
                         <button 
                             x-show="minPrice !== null || maxPrice !== null" 
                             @click="minPrice = null; maxPrice = null" 
-                            class="text-[10px] font-mono font-semibold text-gray-400 hover:text-red-500 transition-colors ml-1"
+                            class="text-xs font-mono font-semibold text-gray-500 hover:text-red-500 transition-colors ml-1"
                             title="Limpiar precio"
                         >
                             &times;
@@ -83,7 +83,7 @@
                     </div>
                 </div>
 
-                <select x-model="sortBy" class="bg-gray-50 border border-gray-100 px-4 py-2 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider outline-none focus:ring-2 focus:ring-[#46A040] cursor-pointer text-gray-600">
+                <select x-model="sortBy" class="bg-gray-50 border border-gray-100 px-4 py-2 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider outline-none focus:ring-2 focus:ring-brand cursor-pointer text-gray-600">
                     <option value="relevance">Relevancia</option>
                     <option value="price-asc">Precio &uarr;</option>
                     <option value="price-desc">Precio &darr;</option>
@@ -97,12 +97,12 @@
     <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-8">
         <template x-if="filteredProducts.length === 0">
             <div class="text-center py-24 bg-white rounded-3xl border border-gray-100 shadow-sm">
-                <div class="w-16 h-16 rounded-2xl bg-[#ecf8ef] flex items-center justify-center mx-auto mb-4">
-                    <x-icon name="package" class="w-8 h-8 text-[#46A040]" />
+                <div class="w-16 h-16 rounded-2xl bg-brand-50 flex items-center justify-center mx-auto mb-4">
+                    <x-icon name="package" class="w-8 h-8 text-brand" />
                 </div>
                 <h3 class="text-xl font-display font-bold text-gray-900 mb-2">No se encontraron productos</h3>
                 <p class="text-gray-500 text-sm mb-6">Intenta ajustando los filtros de b&uacute;squeda.</p>
-                <button @click="activeCategory = 'Todos'; searchQuery = ''; minPrice = null; maxPrice = null" class="inline-flex items-center gap-2 px-6 py-3 bg-[#46A040] text-white font-semibold rounded-xl hover:bg-[#3d8c38] transition-colors shadow-md shadow-[#46A040]/20 font-mono text-xs uppercase tracking-wider">
+                <button @click="activeCategory = 'Todos'; searchQuery = ''; minPrice = null; maxPrice = null" class="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors shadow-md shadow-brand/20 font-mono text-xs uppercase tracking-wider">
                     Limpiar filtros
                 </button>
             </div>
@@ -112,34 +112,34 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 <template x-for="(product, index) in sortedProducts" :key="product.id">
                     <a :href="'/tienda/producto/' + product.slug"
-                       class="group bg-white rounded-xl border border-gray-100 hover:border-[#46A040]/30 hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden animate-fade-in"
+                       class="group bg-white rounded-xl border border-gray-100 hover:border-brand/30 hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden animate-fade-in"
                        :style="{ animationDelay: (index * 40) + 'ms' }">
                         <div class="relative aspect-[4/3] overflow-hidden bg-gray-50">
                             <template x-if="product.badge">
-                                <div class="absolute top-3 left-3 z-10 bg-[#46A040] text-white text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-1 rounded-md shadow-md" x-text="product.badge"></div>
+                                <div class="absolute top-3 left-3 z-10 bg-brand text-white text-xs font-mono font-bold uppercase tracking-wider px-2 py-1 rounded-md shadow-md" x-text="product.badge"></div>
                             </template>
                             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/[0.02] transition-colors duration-500 z-[1]"></div>
                             <img :src="product.image_url" :alt="product.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
                         </div>
 
-                        <div class="h-px bg-gradient-to-r from-[#46A040]/0 via-[#46A040]/20 to-[#46A040]/0"></div>
+                        <div class="h-px bg-gradient-to-r from-brand/0 via-brand/20 to-brand/0"></div>
 
                         <div class="p-4 flex flex-col flex-1 gap-1.5">
-                            <h3 class="text-sm font-display font-bold text-gray-900 leading-snug line-clamp-2" x-text="product.name"></h3>
+                            <h2 class="text-sm font-display font-bold text-gray-900 leading-snug line-clamp-2" x-text="product.name"></h2>
                             <p class="text-[11px] text-gray-500 line-clamp-2 leading-relaxed flex-1" x-text="product.description || 'Sin descripci&oacute;n disponible.'"></p>
                             <div class="mt-auto pt-3">
                                 <div class="flex items-baseline gap-2">
                                     <span class="text-xl font-mono font-bold text-gray-900 tracking-tight price-reveal" x-text="'$' + Number(product.price).toFixed(2)"></span>
                                     <template x-if="product.original_price != null">
-                                        <span class="text-xs font-mono text-gray-400 line-through" x-text="'$' + Number(product.original_price).toFixed(2)"></span>
+                                        <span class="text-xs font-mono text-gray-500 line-through" x-text="'$' + Number(product.original_price).toFixed(2)"></span>
                                     </template>
                                 </div>
                                 <div class="mt-1.5 flex items-center justify-between">
-                                    <div class="w-8 h-0.5 bg-gradient-to-r from-[#46A040]/50 to-transparent rounded-full"></div>
-                                    <button @click.prevent="alert('Carrito pr&oacute;ximo')" class="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-[#46A040] transition-colors flex items-center gap-1" aria-label="Añadir al carrito">
-                                        <x-icon name="shopping-cart" class="w-3 h-3" />
-                                        Agregar
-                                    </button>
+                                    <div class="w-8 h-0.5 bg-gradient-to-r from-brand/50 to-transparent rounded-full"></div>
+                                    <span class="text-xs font-semibold text-gray-600 group-hover:text-brand transition-colors flex items-center gap-1">
+                                    Ver producto
+                                    <x-icon name="arrow-right" class="w-3.5 h-3.5" />
+                                </span>
                                 </div>
                             </div>
                         </div>

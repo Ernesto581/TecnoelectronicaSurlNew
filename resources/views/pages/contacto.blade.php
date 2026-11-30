@@ -11,7 +11,7 @@
                 Atención al Cliente
             </span>
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-6">
-                Estamos aquí para <span class="text-[#46A040]">ayudarte</span>
+                Estamos aquí para <span class="text-brand">ayudarte</span>
             </h1>
             <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
                 Encuéntranos en nuestro local comercial, escríbenos por WhatsApp o envíanos un mensaje directo. Te responderemos al instante.
@@ -30,8 +30,8 @@
 
                     <div class="space-y-6">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-full bg-[#ecf8ef] flex items-center justify-center shrink-0">
-                                <x-icon name="map-pin" class="w-5 h-5 text-[#46A040]" />
+                            <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center shrink-0">
+                                <x-icon name="map-pin" class="w-5 h-5 text-brand" />
                             </div>
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900">Dirección</h3>
@@ -42,12 +42,12 @@
                         <hr class="border-gray-100" />
 
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-full bg-[#ecf8ef] flex items-center justify-center shrink-0">
-                                <x-icon name="mail" class="w-5 h-5 text-[#46A040]" />
+                            <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center shrink-0">
+                                <x-icon name="mail" class="w-5 h-5 text-brand" />
                             </div>
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900">Correo electrónico</h3>
-                                <a href="mailto:tecnoelectronicasurl@gmail.com" class="text-sm text-[#46A040] font-medium hover:underline mt-0.5 block">
+                                <a href="mailto:tecnoelectronicasurl@gmail.com" class="text-sm text-brand font-medium hover:underline mt-0.5 block">
                                     tecnoelectronicasurl@gmail.com
                                 </a>
                             </div>
@@ -56,16 +56,16 @@
                         <hr class="border-gray-100" />
 
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-full bg-[#ecf8ef] flex items-center justify-center shrink-0">
-                                <x-icon name="message-circle" class="w-5 h-5 text-[#46A040]" />
+                            <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center shrink-0">
+                                <x-icon name="message-circle" class="w-5 h-5 text-brand" />
                             </div>
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900">WhatsApp</h3>
                                 <div class="space-y-1 mt-1">
-                                    <a href="https://wa.me/5350994365" target="_blank" class="text-sm text-[#46A040] font-medium hover:underline block">
+                                    <a href="https://wa.me/5350994365" target="_blank" class="text-sm text-brand font-medium hover:underline block">
                                         +53 50994365
                                     </a>
-                                    <a href="https://wa.me/5350927120" target="_blank" class="text-sm text-[#46A040] font-medium hover:underline block">
+                                    <a href="https://wa.me/5350927120" target="_blank" class="text-sm text-brand font-medium hover:underline block">
                                         +53 50927120
                                     </a>
                                 </div>
@@ -75,8 +75,8 @@
                         <hr class="border-gray-100" />
 
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-full bg-[#ecf8ef] flex items-center justify-center shrink-0">
-                                <x-icon name="clock" class="w-5 h-5 text-[#46A040]" />
+                            <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center shrink-0">
+                                <x-icon name="clock" class="w-5 h-5 text-brand" />
                             </div>
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900">Horario de atención</h3>
@@ -106,23 +106,23 @@
                         <div>
                             <label for="name" class="block text-sm font-semibold text-gray-900 mb-1.5">Nombre <span class="text-red-500">*</span></label>
                             <input type="text" name="name" id="name" value="{{ old('name') }}" required
-                                   class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('name') border-red-300 @enderror" />
+                                   class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('name') border-red-300 @enderror" />
                             @error('name') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label for="email" class="block text-sm font-semibold text-gray-900 mb-1.5">Correo electrónico <span class="text-red-500">*</span></label>
                             <input type="email" name="email" id="email" value="{{ old('email') }}" required
-                                   class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('email') border-red-300 @enderror" />
+                                   class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('email') border-red-300 @enderror" />
                             @error('email') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label for="message" class="block text-sm font-semibold text-gray-900 mb-1.5">Mensaje <span class="text-red-500">*</span></label>
                             <textarea name="message" id="message" rows="4" required
-                                      class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] resize-none @error('message') border-red-300 @enderror">{{ old('message') }}</textarea>
+                                      class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand resize-none @error('message') border-red-300 @enderror">{{ old('message') }}</textarea>
                             @error('message') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                         </div>
                         <button type="submit"
-                                class="w-full px-6 py-3 text-sm font-semibold text-white bg-[#46A040] rounded-xl hover:bg-[#3d8c38] transition-colors">
+                                class="w-full px-6 py-3 text-sm font-semibold text-white bg-brand rounded-xl hover:bg-brand-700 transition-colors">
                             Enviar mensaje
                         </button>
                     </form>

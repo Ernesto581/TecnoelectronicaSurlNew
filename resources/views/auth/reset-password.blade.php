@@ -22,17 +22,17 @@
 
                 <div>
                     <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Nueva contraseña</label>
-                    <input id="password" type="password" name="password" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none text-sm @error('password') border-red-300 bg-red-50 @enderror" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" />
+                    <input id="password" type="password" name="password" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand focus:border-transparent outline-none text-sm @error('password') border-red-300 bg-red-50 @enderror" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" />
                     @error('password') <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 mb-2">Confirmar contraseña</label>
-                    <input id="password_confirmation" type="password" name="password_confirmation" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none text-sm" placeholder="Repite la contraseña" required autocomplete="new-password" />
+                    <input id="password_confirmation" type="password" name="password_confirmation" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand focus:border-transparent outline-none text-sm" placeholder="Repite la contraseña" required autocomplete="new-password" />
                     @error('password_confirmation') <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p> @enderror
                 </div>
 
-                <button type="submit" class="w-full py-3 bg-[#46A040] text-white font-semibold rounded-xl hover:bg-[#3d8c38] transition-colors shadow-sm">Restablecer contraseña</button>
+                <button type="submit" class="w-full py-3 bg-brand text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors shadow-sm">Restablecer contraseña</button>
             </form>
         </div>
     </div>

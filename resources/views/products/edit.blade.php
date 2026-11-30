@@ -5,7 +5,7 @@
     <div class="max-w-[900px] mx-auto px-4 md:px-8 py-10">
 
         <div class="mb-8">
-            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-4">
+            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-4">
                 <x-icon name="chevron-left" class="w-4 h-4" />
                 Volver a productos
             </a>
@@ -23,12 +23,12 @@
                 <!-- Image sidebar -->
                 <div class="flex flex-col items-center gap-3 shrink-0">
                     <label for="image"
-                           class="relative w-36 h-36 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 overflow-hidden cursor-pointer hover:border-[#46A040] transition-colors group flex items-center justify-center">
+                           class="relative w-36 h-36 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 overflow-hidden cursor-pointer hover:border-brand transition-colors group flex items-center justify-center">
                         <template x-if="imagePreview">
                             <img :src="imagePreview" alt="{{ $product->name }}" class="w-full h-full object-cover" />
                         </template>
                         <template x-if="!imagePreview">
-                            <div class="flex flex-col items-center gap-1 text-gray-400 group-hover:text-[#46A040] transition-colors">
+                            <div class="flex flex-col items-center gap-1 text-gray-400 group-hover:text-brand transition-colors">
                                 <x-icon name="package" class="w-8 h-8" />
                                 <span class="text-[11px] font-medium">Sin imagen</span>
                             </div>
@@ -52,7 +52,7 @@
                     <div>
                         <label for="name" class="block text-sm font-semibold text-gray-900 mb-1.5">Nombre <span class="text-red-500">*</span></label>
                         <input type="text" name="name" id="name" value="{{ old('name', $product->name) }}"
-                               class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('name') border-red-300 @enderror"
+                               class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('name') border-red-300 @enderror"
                                required maxlength="255" />
                         @error('name')
                             <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
@@ -64,7 +64,7 @@
                         <div>
                             <label for="category_id" class="block text-sm font-semibold text-gray-900 mb-1.5">Categoria</label>
                             <select name="category_id" id="category_id"
-                                    class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('category_id') border-red-300 @enderror">
+                                    class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('category_id') border-red-300 @enderror">
                                 <option value="">Sin categoria</option>
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}" @selected(old('category_id', $product->category_id) == $category->id)>
@@ -79,7 +79,7 @@
                         <div>
                             <label for="sku" class="block text-sm font-semibold text-gray-900 mb-1.5">SKU</label>
                             <input type="text" name="sku" id="sku" value="{{ old('sku', $product->sku) }}"
-                                   class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('sku') border-red-300 @enderror"
+                                   class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('sku') border-red-300 @enderror"
                                    maxlength="100" />
                             @error('sku')
                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
@@ -92,7 +92,7 @@
                         <div>
                             <label for="price" class="block text-sm font-semibold text-gray-900 mb-1.5">Precio <span class="text-red-500">*</span></label>
                             <input type="number" name="price" id="price" value="{{ old('price', $product->price) }}" step="0.01" min="0"
-                                   class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('price') border-red-300 @enderror"
+                                   class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('price') border-red-300 @enderror"
                                    required />
                             @error('price')
                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
@@ -101,7 +101,7 @@
                         <div>
                             <label for="stock" class="block text-sm font-semibold text-gray-900 mb-1.5">Stock <span class="text-red-500">*</span></label>
                             <input type="number" name="stock" id="stock" value="{{ old('stock', $product->stock) }}" min="0"
-                                   class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('stock') border-red-300 @enderror"
+                                   class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('stock') border-red-300 @enderror"
                                    required />
                             @error('stock')
                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
@@ -121,7 +121,7 @@
                                                id="discount_percentage"
                                                value="{{ old('discount_percentage') }}"
                                                step="0.01" min="0" max="100" placeholder="0"
-                                               class="w-full rounded-lg border border-gray-200 pl-3 pr-8 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040]" />
+                                               class="w-full rounded-lg border border-gray-200 pl-3 pr-8 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
                                         <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-sm text-gray-400">%</span>
                                     </div>
                                 </div>
@@ -129,7 +129,7 @@
                                     <span class="text-gray-400">Ref:</span>
                                     <span class="font-medium text-gray-500">${{ number_format($product->original_price, 2) }}</span>
                                     <span class="text-gray-300">&rarr;</span>
-                                    <span id="discount-preview" class="font-bold text-[#046b22]">${{ number_format($product->price, 2) }}</span>
+                                    <span id="discount-preview" class="font-bold text-brand-800">${{ number_format($product->price, 2) }}</span>
                                 </div>
                             </div>
                             @error('discount_percentage')
@@ -149,7 +149,7 @@
                     <div>
                         <label for="description" class="block text-sm font-semibold text-gray-900 mb-1.5">Descripcion</label>
                         <textarea name="description" id="description" rows="3"
-                                  class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#46A040]/30 focus:border-[#46A040] @error('description') border-red-300 @enderror">{{ old('description', $product->description) }}</textarea>
+                                  class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand @error('description') border-red-300 @enderror">{{ old('description', $product->description) }}</textarea>
                         @error('description')
                             <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                         @enderror
@@ -160,12 +160,12 @@
                         <div class="flex items-center gap-5">
                             <label class="flex items-center gap-2 cursor-pointer">
                                 <input type="hidden" name="is_active" value="0" />
-                                <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active)) class="rounded border-gray-300 text-[#46A040] focus:ring-[#46A040]" />
+                                <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active)) class="rounded border-gray-300 text-brand focus:ring-brand" />
                                 <span class="text-sm text-gray-700">Activo</span>
                             </label>
                             <label class="flex items-center gap-2 cursor-pointer">
                                 <input type="hidden" name="is_featured" value="0" />
-                                <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured)) class="rounded border-gray-300 text-[#46A040] focus:ring-[#46A040]" />
+                                <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured)) class="rounded border-gray-300 text-brand focus:ring-brand" />
                                 <span class="text-sm text-gray-700">Destacado</span>
                             </label>
                         </div>
@@ -175,7 +175,7 @@
                                 Cancelar
                             </a>
                             <button type="submit"
-                                    class="px-5 py-2 text-sm font-semibold text-white bg-[#46A040] rounded-full hover:bg-[#3d8c38] transition-colors">
+                                    class="px-5 py-2 text-sm font-semibold text-white bg-brand rounded-full hover:bg-brand-700 transition-colors">
                                 Guardar cambios
                             </button>
                         </div>

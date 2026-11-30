@@ -5,7 +5,7 @@
     <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-10">
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-2">
+                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-2">
                     <x-icon name="chevron-left" class="w-4 h-4" />
                     Volver al perfil
                 </a>
@@ -16,7 +16,7 @@
                 </div>
             </div>
             <a href="{{ route('categories.create') }}"
-               class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#46A040] rounded-full hover:bg-[#3d8c38] transition-colors">
+               class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand rounded-full hover:bg-brand-700 transition-colors">
                 <x-icon name="plus" class="w-4 h-4" />
                 Nueva categoría
             </a>

@@ -5,7 +5,7 @@
     <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-10">
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-2">
+                <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-2">
                     <x-icon name="chevron-left" class="w-4 h-4" />
                     Volver al perfil
                 </a>
@@ -19,7 +19,7 @@
                 </div>
             </div>
             <a href="{{ route('products.create') }}"
-               class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#46A040] rounded-full hover:bg-[#3d8c38] transition-colors">
+               class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand rounded-full hover:bg-brand-700 transition-colors">
                 <x-icon name="plus" class="w-4 h-4" />
                 Nuevo producto
             </a>
@@ -45,14 +45,14 @@
                     <label for="search" class="block text-xs font-semibold text-gray-500 mb-1">Buscar</label>
                     <input type="text" id="search" name="search" value="{{ request('search') }}"
                            placeholder="Nombre, SKU, descripción..."
-                           class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none" />
+                           class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none" />
                 </div>
 
                 <!-- Category -->
                 <div class="w-40">
                     <label for="category" class="block text-xs font-semibold text-gray-500 mb-1">Categoría</label>
                     <select id="category" name="category"
-                            class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none">
+                            class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none">
                         <option value="">Todas</option>
                         @foreach ($categories as $cat)
                             <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>
@@ -66,7 +66,7 @@
                 <div class="w-36">
                     <label for="status" class="block text-xs font-semibold text-gray-500 mb-1">Estado</label>
                     <select id="status" name="status"
-                            class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none">
+                            class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none">
                         <option value="active" {{ request('status', 'active') === 'active' ? 'selected' : '' }}>Activos</option>
                         <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inactivos</option>
                     </select>
@@ -78,21 +78,21 @@
                         <label for="price_min" class="block text-xs font-semibold text-gray-500 mb-1">Precio min</label>
                         <input type="number" id="price_min" name="price_min" value="{{ request('price_min') }}" step="0.01" min="0"
                                placeholder="0.00"
-                               class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none" />
+                               class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none" />
                     </div>
                     <span class="pb-2 text-gray-400 text-sm">&ndash;</span>
                     <div class="w-28">
                         <label for="price_max" class="block text-xs font-semibold text-gray-500 mb-1">Precio max</label>
                         <input type="number" id="price_max" name="price_max" value="{{ request('price_max') }}" step="0.01" min="0"
                                placeholder="0.00"
-                               class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none" />
+                               class="w-full py-2 px-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none" />
                     </div>
                 </div>
 
                 <!-- Actions -->
                 <div class="flex items-end gap-2">
                     <button type="submit"
-                            class="px-4 py-2 text-sm font-semibold text-white bg-[#46A040] rounded-xl hover:bg-[#3d8c38] transition-colors">
+                            class="px-4 py-2 text-sm font-semibold text-white bg-brand rounded-xl hover:bg-brand-700 transition-colors">
                         Filtrar
                     </button>
                     @if (request()->hasAny(['search', 'category', 'status', 'price_min', 'price_max']) && request('status') !== 'active')
@@ -139,7 +139,7 @@
                                     </div>
                                 </td>
                                 <td class="py-4 px-6">
-                                    <span class="font-semibold text-[#046b22]">${{ number_format($product->price, 2) }}</span>
+                                    <span class="font-semibold text-brand-800">${{ number_format($product->price, 2) }}</span>
                                     @if ($product->original_price && $product->original_price > $product->price)
                                         <span class="text-xs text-gray-400 line-through ml-2">${{ number_format($product->original_price, 2) }}</span>
                                     @endif

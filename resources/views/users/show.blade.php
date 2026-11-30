@@ -4,7 +4,7 @@
 <div class="min-h-screen bg-gray-50 pt-28">
     <div class="max-w-[1200px] mx-auto px-4 md:px-8 py-10">
         <div class="mb-8 flex items-center justify-between">
-            <a href="{{ route('users.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors">
+            <a href="{{ route('users.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors">
                 <x-icon name="chevron-left" class="w-4 h-4" />
                 Volver a usuarios
             </a>
@@ -13,14 +13,14 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div class="lg:col-span-1">
                 <section class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8 text-center">
-                    <div class="w-20 h-20 rounded-full bg-[#ecf8ef] flex items-center justify-center mx-auto mb-4">
-                        <span class="text-2xl font-bold text-[#46A040]">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                    <div class="w-20 h-20 rounded-full bg-brand-50 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-brand">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
                     </div>
                     <h1 class="text-2xl font-bold text-gray-900">{{ $user->name }}</h1>
                     <p class="text-gray-500 text-sm mt-1">{{ $user->email }}</p>
                     <div class="mt-4">
                         @if ($user->isAdmin())
-                            <span class="inline-flex items-center rounded-full bg-[#ecf8ef] px-3 py-1 text-xs font-semibold text-[#23612d]">Administrador</span>
+                            <span class="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-900">Administrador</span>
                         @else
                             <span class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">Cliente</span>
                         @endif
@@ -64,8 +64,8 @@
             <div class="lg:col-span-2">
                 <section class="bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
                     <div class="flex items-center gap-3 mb-6">
-                        <div class="w-10 h-10 rounded-full bg-[#ecf8ef] flex items-center justify-center">
-                            <x-icon name="shopping-bag" class="w-5 h-5 text-[#46A040]" />
+                        <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center">
+                            <x-icon name="shopping-bag" class="w-5 h-5 text-brand" />
                         </div>
                         <div>
                             <h2 class="text-xl font-semibold text-gray-900">Historial de pedidos</h2>
@@ -84,7 +84,7 @@
                                     <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-600">
                                         {{ $order->status->label() }}
                                     </span>
-                                    <span class="font-semibold text-[#046b22]">${{ number_format($order->total, 2) }}</span>
+                                    <span class="font-semibold text-brand-800">${{ number_format($order->total, 2) }}</span>
                                 </div>
                             </div>
                             @if ($order->shipping_city)

@@ -6,7 +6,7 @@
 
         <div class="mb-8 flex items-center justify-between flex-wrap gap-4">
             <div>
-                <a href="{{ route('pedidos.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-4">
+                <a href="{{ route('pedidos.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-4">
                     <x-icon name="chevron-left" class="w-4 h-4" />
                     Volver a mis pedidos
                 </a>

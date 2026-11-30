@@ -5,7 +5,7 @@
     <div class="max-w-[900px] mx-auto px-4 md:px-8 py-10">
 
         <div class="mb-8">
-            <a href="{{ route('store.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#46A040] transition-colors mb-2">
+            <a href="{{ route('store.index') }}" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand transition-colors mb-2">
                 <x-icon name="chevron-left" class="w-4 h-4" />
                 Volver a la tienda
             </a>
@@ -45,10 +45,10 @@
 
                             <div class="flex-1 min-w-0">
                                 <a href="{{ route('store.product.show', $item->product) }}"
-                                   class="font-semibold text-gray-900 hover:text-[#46A040] transition-colors text-sm">
+                                   class="font-semibold text-gray-900 hover:text-brand transition-colors text-sm">
                                     {{ $item->product->name }}
                                 </a>
-                                <p class="text-sm font-bold text-[#046b22] mt-1">${{ number_format($item->unit_price, 2) }}</p>
+                                <p class="text-sm font-bold text-brand-800 mt-1">${{ number_format($item->unit_price, 2) }}</p>
                                 @if ($item->quantity > $item->product->stock)
                                     <p class="text-xs text-red-500 mt-1">Solo quedan {{ $item->product->stock }} disponibles</p>
                                 @endif
@@ -57,9 +57,9 @@
                             <form action="{{ route('cart.update', $item) }}" method="POST" class="flex items-center gap-2">
                                 @csrf
                                 @method('PATCH')
-                                <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" max="{{ max($item->product->stock, 1) }}"
-                                       class="w-16 text-center py-2 text-sm font-semibold rounded-lg border border-gray-200 focus:ring-2 focus:ring-[#46A040] focus:border-transparent outline-none" />
-                                <button type="submit" class="text-xs text-[#46A040] font-semibold hover:underline whitespace-nowrap">Actualizar</button>
+                                <input aria-label="Cantidad" type="number" name="quantity" value="{{ $item->quantity }}" min="1" max="{{ max($item->product->stock, 1) }}"
+                                       class="w-16 text-center py-2 text-sm font-semibold rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand focus:border-transparent outline-none" />
+                                <button type="submit" class="text-xs text-brand font-semibold hover:underline whitespace-nowrap">Actualizar</button>
                             </form>
 
                             <span class="text-sm font-bold text-gray-900 w-20 text-right">${{ number_format($item->subtotal, 2) }}</span>
@@ -67,22 +67,22 @@
                             <form action="{{ route('cart.destroy', $item) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                <button type="submit" aria-label="Quitar del carrito" class="text-gray-500 hover:text-red-500 transition-colors p-2.5">
                                     <x-icon name="x" class="w-5 h-5" />
                                 </button>
                             </form>
                             @else
                             <div class="flex-1 min-w-0 py-2">
-                                <p class="text-sm text-gray-400 italic">Producto no disponible</p>
-                                <p class="text-xs text-gray-400">${{ number_format($item->unit_price, 2) }} &times; {{ $item->quantity }}</p>
+                                <p class="text-sm text-gray-500 italic">Producto no disponible</p>
+                                <p class="text-xs text-gray-500">${{ number_format($item->unit_price, 2) }} &times; {{ $item->quantity }}</p>
                             </div>
 
-                            <span class="text-sm font-bold text-gray-400 w-20 text-right">${{ number_format($item->subtotal, 2) }}</span>
+                            <span class="text-sm font-bold text-gray-500 w-20 text-right">${{ number_format($item->subtotal, 2) }}</span>
 
                             <form action="{{ route('cart.destroy', $item) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                <button type="submit" aria-label="Quitar del carrito" class="text-gray-500 hover:text-red-500 transition-colors p-2.5">
                                     <x-icon name="x" class="w-5 h-5" />
                                 </button>
                             </form>
@@ -98,13 +98,13 @@
             </div>
 
             <div class="mt-6 flex items-center justify-between">
-                <a href="{{ route('store.index') }}" class="text-sm text-gray-500 hover:text-[#46A040] transition-colors">
+                <a href="{{ route('store.index') }}" class="text-sm text-gray-500 hover:text-brand transition-colors">
                     &larr; Seguir comprando
                 </a>
                 <form action="{{ route('cart.checkout') }}" method="POST">
                     @csrf
                     <button type="submit"
-                            class="px-8 py-3 text-sm font-bold text-white bg-[#46A040] rounded-full hover:bg-[#3d8c38] transition-colors shadow-md shadow-[#46A040]/20">
+                            class="px-8 py-3 text-sm font-bold text-white bg-brand rounded-full hover:bg-brand-700 transition-colors shadow-md shadow-brand/20">
                         Confirmar pedido
                     </button>
                 </form>
@@ -119,21 +119,21 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg mx-auto mb-8">
                     <div class="bg-gray-50 rounded-xl p-4 text-center">
-                        <x-icon name="package" class="w-6 h-6 text-[#46A040] mx-auto mb-2" />
+                        <x-icon name="package" class="w-6 h-6 text-brand mx-auto mb-2" />
                         <p class="text-xs text-gray-500">Variedad de productos</p>
                     </div>
                     <div class="bg-gray-50 rounded-xl p-4 text-center">
-                        <x-icon name="truck" class="w-6 h-6 text-[#46A040] mx-auto mb-2" />
+                        <x-icon name="truck" class="w-6 h-6 text-brand mx-auto mb-2" />
                         <p class="text-xs text-gray-500">Envío a domicilio</p>
                     </div>
                     <div class="bg-gray-50 rounded-xl p-4 text-center">
-                        <x-icon name="shield-check" class="w-6 h-6 text-[#46A040] mx-auto mb-2" />
+                        <x-icon name="shield-check" class="w-6 h-6 text-brand mx-auto mb-2" />
                         <p class="text-xs text-gray-500">Compra segura</p>
                     </div>
                 </div>
 
                 <a href="{{ route('store.index') }}"
-                   class="inline-flex px-8 py-3.5 bg-[#46A040] text-white font-bold rounded-full hover:bg-[#3d8c38] transition-colors shadow-md shadow-[#46A040]/20">
+                   class="inline-flex px-8 py-3.5 bg-brand text-white font-bold rounded-full hover:bg-brand-700 transition-colors shadow-md shadow-brand/20">
                     Explorar tienda
                 </a>
             </div>

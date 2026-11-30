@@ -91,7 +91,7 @@ $slides = [
             <div class="absolute inset-0 flex flex-col justify-end px-6 md:px-12 lg:px-24 pb-32 max-w-[1600px] mx-auto w-full z-10 pointer-events-none">
                 <div class="max-w-3xl pointer-events-auto">
                     <div class="mb-6 inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-wider text-white border border-white/20">
-                        <span class="w-2 h-2 rounded-full bg-[#4CAF50]"></span>
+                        <span class="w-2 h-2 rounded-full bg-brand"></span>
                         <span x-text="slide.badge"></span>
                     </div>
 
@@ -100,7 +100,7 @@ $slides = [
                     <p class="text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed mb-8" x-text="slide.description"></p>
 
                     <div class="flex flex-wrap gap-4">
-                        <a :href="slide.link" class="flex items-center justify-center gap-2 px-8 py-4 bg-[#46A040] text-white font-medium rounded-full hover:bg-[#3d8c38] transition-colors shadow-lg shadow-[#46A040]/30 w-full sm:w-auto">
+                        <a :href="slide.link" class="flex items-center justify-center gap-2 px-8 py-4 bg-brand text-white font-medium rounded-full hover:bg-brand-700 transition-colors shadow-lg shadow-brand/30 w-full sm:w-auto">
                             <x-icon name="shopping-bag" class="w-5 h-5" />
                             <span x-text="slide.cta"></span>
                         </a>
