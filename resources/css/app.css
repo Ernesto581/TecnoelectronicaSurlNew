@@ -1,3 +1,242 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Browser surfaces follow the workshop palette. */
+@layer base {
+    html {
+        scroll-padding-top: 88px;
+        scrollbar-color: #8E968A #F2F3EF;
+    }
+    body {
+        caret-color: #46A040;
+    }
+    ::selection {
+        background: #46A040;
+        color: #141613;
+    }
+    :focus-visible {
+        outline: 2px solid #46A040;
+        outline-offset: 3px;
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+    p {
+        text-wrap: pretty;
+    }
+}
+
+@layer utilities {
+    .font-wide {
+        font-stretch: 125%;
+    }
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@layer components {
+    /* Buttons: 50px tall, 4px radius. Green always carries ink text (white on #46A040 is 3.3:1). */
+    .te-btn {
+        @apply inline-flex items-center justify-center gap-2.5 min-h-[50px] px-[22px] rounded font-bold text-base no-underline cursor-pointer;
+        transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+    }
+    .te-btn:active {
+        transform: translateY(1px);
+    }
+    .te-btn-sm {
+        @apply min-h-[44px] px-4 text-[15px];
+    }
+    .te-btn-go {
+        @apply bg-te-green text-te-ink border border-[#3A8A30] hover:bg-te-green-hover hover:text-te-ink;
+    }
+    .te-btn-line {
+        @apply bg-transparent text-te-ink border border-te-ink hover:bg-te-ink hover:text-te-ground;
+    }
+    .te-btn-dark {
+        @apply bg-transparent text-te-ground border border-[#5A6155] hover:border-te-ground hover:text-te-ground;
+    }
+
+    /* Selectable pills; state comes from aria-pressed so it is announced and styled from one source. */
+    .te-chip {
+        @apply inline-flex items-center min-h-[44px] px-4 rounded-full border border-te-rule bg-white text-te-ink text-[15px] font-semibold cursor-pointer whitespace-nowrap;
+        transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .te-chip:hover {
+        @apply border-te-ink;
+    }
+    .te-chip[aria-pressed="true"] {
+        @apply bg-te-ink border-te-ink text-white;
+    }
+    .te-chip-soft {
+        @apply text-sm font-medium px-3.5;
+    }
+    .te-chip-soft[aria-pressed="true"] {
+        @apply bg-te-green-tint border-te-green-ink text-[#1D4A17];
+    }
+
+    /* Workbench mat: a faint 32px grid. */
+    .te-mat {
+        background-color: #F2F3EF;
+        background-image:
+            linear-gradient(#E3E6DE 1px, transparent 1px),
+            linear-gradient(90deg, #E3E6DE 1px, transparent 1px);
+        background-size: 32px 32px;
+        background-position: -1px -1px;
+    }
+    /* Ruler ticks every 8px, long tick every 80px. */
+    .te-ruler {
+        height: 26px;
+        border-top: 1px solid #C9CDC3;
+        background-image:
+            repeating-linear-gradient(90deg, #8E968A 0 1px, transparent 1px 8px),
+            repeating-linear-gradient(90deg, #141613 0 1px, transparent 1px 80px);
+        background-size: 100% 7px, 100% 14px;
+        background-repeat: repeat-x;
+    }
+    /* Parallelogram marker cut like the logo's top-right bar. */
+    .te-glyph {
+        display: block;
+        width: 28px;
+        height: 12px;
+        clip-path: polygon(42% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .te-crop {
+        position: absolute;
+        background: #8E968A;
+    }
+
+    /* Home headline: each verb links to its business and reveals an arrow on hover/focus. */
+    .te-verb {
+        display: flex;
+        align-items: center;
+        gap: .16em;
+        width: fit-content;
+        color: #141613;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+    .te-verb:hover {
+        color: #2B6B22;
+    }
+    .te-verb .te-arrow {
+        width: .46em;
+        height: .46em;
+        flex: none;
+        opacity: 0;
+        transform: translateX(-.25em);
+        transition: opacity .3s cubic-bezier(.16, 1, .3, 1), transform .5s cubic-bezier(.16, 1, .3, 1);
+    }
+    .te-verb:hover .te-arrow,
+    .te-verb:focus-visible .te-arrow {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Home: logo reveal ----------
+   Timeline: pieces trace 0.15–1.4s, fill 0.95–1.7s, wordmark 1.3–2.1s,
+   diagonal wipe 2.45–3.4s (green edge 0.1s behind), hero copy rises from 2.75s.
+   Runs only while the home root has .te-has-intro; html.te-intro-skip (set once per session) turns it off. */
+.te-intro,
+.te-intro-edge {
+    display: none;
+}
+.te-has-intro .te-intro,
+.te-has-intro .te-intro-edge {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+.te-has-intro .te-intro {
+    z-index: 70;
+    background: #121411;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    animation: te-wipe .95s cubic-bezier(.76, 0, .24, 1) 2.45s both;
+}
+.te-has-intro .te-intro-edge {
+    z-index: 69;
+    display: block;
+    background: #46A040;
+    animation: te-wipe .95s cubic-bezier(.76, 0, .24, 1) 2.55s both;
+}
+.te-has-intro .te-intro .te-mark polygon {
+    fill: #46A040;
+    fill-opacity: 0;
+    stroke: #7AD46A;
+    stroke-width: 6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: te-trace .8s cubic-bezier(.65, 0, .35, 1) both, te-fill .5s cubic-bezier(.16, 1, .3, 1) both;
+}
+.te-has-intro .te-intro .te-mark__t polygon { animation-delay: .15s, .95s; }
+.te-has-intro .te-intro .te-mark__e polygon:nth-of-type(1) { animation-delay: .27s, 1.02s; }
+.te-has-intro .te-intro .te-mark__e polygon:nth-of-type(2) { animation-delay: .39s, 1.09s; }
+.te-has-intro .te-intro .te-mark__e polygon:nth-of-type(3) { animation-delay: .51s, 1.16s; }
+.te-has-intro .te-intro .te-mark__e polygon:nth-of-type(4) { animation-delay: .63s, 1.23s; }
+.te-has-intro .te-intro .te-mark {
+    animation: te-settle 1.3s cubic-bezier(.16, 1, .3, 1) .9s both;
+}
+.te-has-intro .te-intro-word {
+    animation: te-type .8s cubic-bezier(.16, 1, .3, 1) 1.3s both;
+}
+.te-has-intro .te-intro-sub {
+    animation: te-fade .6s ease-out 1.7s both;
+}
+.te-has-intro .te-rise {
+    animation: te-rise .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+.te-has-intro .te-rise-1 { animation-delay: 2.75s; }
+.te-has-intro .te-rise-2 { animation-delay: 2.87s; }
+.te-has-intro .te-rise-3 { animation-delay: 2.97s; }
+.te-has-intro .te-rise-4 { animation-delay: 3.07s; }
+.te-has-intro .te-drop {
+    animation: te-drop 1.1s cubic-bezier(.16, 1, .3, 1) 2.9s both;
+}
+
+html.te-intro-skip .te-intro,
+html.te-intro-skip .te-intro-edge {
+    display: none;
+}
+html.te-intro-skip .te-rise,
+html.te-intro-skip .te-drop {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .te-has-intro .te-intro,
+    .te-has-intro .te-intro-edge {
+        display: none;
+    }
+    .te-has-intro .te-rise,
+    .te-has-intro .te-drop {
+        animation: none;
+    }
+}
+
+@keyframes te-trace { to { stroke-dashoffset: 0; } }
+@keyframes te-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
+@keyframes te-settle { from { transform: scale(.94); } to { transform: none; } }
+@keyframes te-type {
+    from { clip-path: inset(0 100% 0 0); letter-spacing: .42em; }
+    to { clip-path: inset(0 0 0 0); letter-spacing: .18em; }
+}
+@keyframes te-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* The bottom edge climbs on the same diagonal as the cut through the T. */
+@keyframes te-wipe {
+    from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 135%); }
+    to { clip-path: polygon(0 0, 100% 0, 100% -35%, 0 0); visibility: hidden; }
+}
+@keyframes te-rise {
+    from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes te-drop { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }

@@ -1,4 +1,4 @@
-@props(['product' => null, 'link' => ''])
+@props(['product' => null, 'link' => '', 'image' => null])
 
 @php
 $product = $product ?? (object)[
@@ -8,34 +8,47 @@ $product = $product ?? (object)[
     'description' => 'Descripción del producto.',
     'price' => 0,
     'original_price' => null,
-    'image_url' => 'https://picsum.photos/seed/default/600/400',
+    'image_url' => null,
     'badge' => null,
     'rating' => 0,
     'reviews_count' => 0,
     'category' => (object)['name' => 'General'],
 ];
-$link = $link ?: '/tienda/producto/' . $product->slug;
+$link = $link ?: route('store.product.show', $product->slug);
+// Callers that already resolved the URL (the category page does) pass it as `image`.
+$image = $image ?? ($product->image_url
+    ? (\Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : \Illuminate\Support\Facades\Storage::url($product->image_url))
+    : null);
+$badge = $product->badge instanceof \BackedEnum ? $product->badge->value : $product->badge;
 @endphp
 
-<div class="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full">
-    <div class="relative h-60 w-full bg-gray-50 overflow-hidden">
-        <img src="{{ $product->image_url ? (\Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : \Illuminate\Support\Facades\Storage::url($product->image_url)) : 'https://picsum.photos/seed/default/600/400' }}" alt="{{ $product->name }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-        @if($product->badge)
-        <div class="absolute top-3 left-3 bg-brand text-white text-xs font-black uppercase tracking-widest px-2 py-1 rounded-md shadow-lg">{{ $product->badge }}</div>
+<a href="{{ $link }}" class="group flex flex-col h-full bg-white border border-te-line rounded-md overflow-hidden no-underline text-te-ink transition-[border-color,box-shadow] duration-300 hover:border-te-ink hover:shadow-[0_18px_40px_-24px_rgba(20,22,19,0.45)]">
+    <div class="relative aspect-[4/3] bg-te-ground overflow-hidden">
+        @if ($image)
+            <img src="{{ $image }}" alt="{{ $product->name }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+        @else
+            <div class="absolute inset-0 grid place-items-center text-te-muted" aria-hidden="true">
+                <x-icon name="package" class="w-10 h-10" />
+            </div>
+        @endif
+        @if ($badge)
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-te-ink text-white text-xs font-bold">{{ $badge }}</span>
         @endif
     </div>
-    <div class="p-5 flex flex-col flex-grow">
-        <p class="text-xs text-brand font-black uppercase tracking-[0.2em] mb-1">{{ $product->category->name ?? 'General' }}</p>
-        <h3 class="text-lg font-bold text-gray-900 mb-2 leading-tight group-hover:text-brand transition-colors">{{ $product->name }}</h3>
-        <p class="text-gray-500 text-sm line-clamp-2 mb-4 flex-grow">{{ $product->description ?? 'Sin descripción disponible.' }}</p>
-        <div class="mt-auto pt-4 border-t border-gray-50 flex items-center justify-between">
-            <div class="flex flex-col">
-                <span class="text-2xl font-black text-gray-900">${{ number_format($product->price, 2) }}</span>
-                @if($product->original_price)
-                <span class="text-xs text-gray-500 line-through">${{ number_format($product->original_price, 2) }}</span>
+    <div class="flex flex-col flex-1 p-5">
+        <h3 class="text-base font-semibold leading-snug line-clamp-2">{{ $product->name }}</h3>
+        <p class="mt-1 text-sm text-te-muted">{{ $product->category->name ?? 'General' }}</p>
+        <div class="mt-auto pt-5 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+            <div class="flex items-baseline gap-2 tabular">
+                <span class="text-xl font-extrabold">${{ number_format($product->price, 2) }}</span>
+                @if ($product->original_price)
+                    <span class="text-sm text-te-muted line-through">${{ number_format($product->original_price, 2) }}</span>
                 @endif
             </div>
-            <a href="{{ $link }}" class="bg-gray-900 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-brand transition-all active:scale-95 shadow-md">Detalles</a>
+            <span class="inline-flex items-center gap-1 text-sm font-semibold text-te-green-ink group-hover:underline">
+                Ver
+                <x-icon name="arrow-right" class="w-4 h-4" />
+            </span>
         </div>
     </div>
-</div>
+</a>
