@@ -53,6 +53,7 @@ Route::get('/tienda', [StoreController::class, 'index'])->name('store.index');
 Route::get('/tienda/producto/{product}', [StoreController::class, 'show'])->name('store.product.show');
 Route::get('/tienda/{category:slug}', [StoreController::class, 'category'])->name('store.category.show');
 
+Route::view('/sublimacion', 'pages.sublimacion')->name('sublimation');
 Route::view('/servicio-domicilio', 'pages.servicio-domicilio');
 Route::view('/quienes-somos', 'pages.quienes-somos');
 Route::view('/terminos-y-condiciones', 'pages.terminos');
@@ -74,6 +75,7 @@ Route::get('/sitemap.xml', function () {
     $pages = [
         ['loc' => '/', 'priority' => '1.0'],
         ['loc' => '/tienda', 'priority' => '0.9'],
+        ['loc' => '/sublimacion', 'priority' => '0.8'],
         ['loc' => '/servicio-domicilio', 'priority' => '0.8'],
         ['loc' => '/quienes-somos', 'priority' => '0.7'],
         ['loc' => '/contacto', 'priority' => '0.7'],
