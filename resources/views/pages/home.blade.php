@@ -47,7 +47,20 @@
 
 @section('content')
 <div class="te-has-intro bg-te-ground" data-te-home>
-    {{-- The logo reveal plays on every load of the home page (skipped only for prefers-reduced-motion). --}}
+    {{-- The logo reveal plays when someone arrives from outside the site or reloads the page.
+         Coming back from another page of the site (a link or the back button) skips it.
+         Runs before the overlay paints; prefers-reduced-motion skips it in CSS. --}}
+    <script>
+        try {
+            var teNav = performance.getEntriesByType('navigation')[0];
+            var teType = teNav ? teNav.type : 'navigate';
+            var teInternal = document.referrer !== '' && new URL(document.referrer).origin === location.origin;
+            if (teType === 'back_forward' || (teType === 'navigate' && teInternal)) {
+                document.documentElement.classList.add('te-intro-skip');
+            }
+        } catch (e) {}
+    </script>
+
     <div aria-hidden="true">
         <div class="te-intro-edge"></div>
         <div class="te-intro">
@@ -319,5 +332,43 @@
             },
         };
     }
+
+    // "Solicitar reparación" / "Pedir diagnóstico": on desktop the ticket is already on screen, so a plain #orden jump
+    // looks like nothing happened. Bring it into view, move focus to its first choice and pulse its outline.
+    function focusRepairTicket(event) {
+        const link = event.target.closest('a[href="#orden"]');
+        const ticket = document.getElementById('orden');
+        if (!link || !ticket) return;
+        event.preventDefault();
+
+        // Focus and URL first: doing either after a smooth scroll has started cancels the scroll in Chrome.
+        const firstChoice = ticket.querySelector('button[aria-pressed="true"]') || ticket.querySelector('button');
+        if (firstChoice) firstChoice.focus({ preventScroll: true });
+        history.replaceState(null, '', '#orden');
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const rect = ticket.getBoundingClientRect();
+        const headerHeight = document.querySelector('header')?.offsetHeight || 0;
+        const fullyVisible = rect.top >= headerHeight && rect.bottom <= window.innerHeight;
+        if (!fullyVisible) {
+            // block 'start' honours html's scroll-padding-top, so the ticket lands below the fixed header.
+            ticket.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            // Some embedded browsers ignore smooth scrolling; if the ticket is still off screen, jump.
+            setTimeout(() => {
+                const top = ticket.getBoundingClientRect().top;
+                if (top < 0 || top > window.innerHeight) ticket.scrollIntoView({ block: 'start' });
+            }, 1200);
+        }
+
+        const card = ticket.firstElementChild;
+        if (!reduceMotion && card && card.animate) {
+            const base = '0 34px 60px -34px rgba(20,22,19,0.45), 0 2px 6px rgba(20,22,19,0.08)';
+            card.animate([
+                { boxShadow: '0 0 0 0 rgba(70,160,64,0.6), ' + base },
+                { boxShadow: '0 0 0 16px rgba(70,160,64,0), ' + base },
+            ], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)', iterations: 2 });
+        }
+    }
+    document.addEventListener('click', focusRepairTicket);
 </script>
 @endpush

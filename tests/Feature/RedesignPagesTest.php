@@ -47,14 +47,35 @@ class RedesignPagesTest extends TestCase
         $this->get('/')->assertOk()->assertSee('te-intro', false);
     }
 
-    public function test_intro_plays_on_every_load_without_a_replay_button(): void
+    public function test_intro_is_skipped_only_when_arriving_from_another_page_of_the_site(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
+        // The decision runs in the browser: reloads and external arrivals play it, internal navigation and back/forward skip it.
+        $response->assertSee("performance.getEntriesByType('navigation')", false);
+        $response->assertSee('document.referrer', false);
+        $response->assertSee("classList.add('te-intro-skip')", false);
         $response->assertDontSee('te-intro-seen', false);
-        $response->assertDontSee('te-intro-skip', false);
         $response->assertDontSee('Repetir intro');
+    }
+
+    public function test_repair_call_to_action_focuses_the_ticket(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('href="#orden"', false);
+        $response->assertSee('function focusRepairTicket', false);
+    }
+
+    public function test_header_matches_the_design_with_a_cart(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Reparaciones', 'Tienda', 'Sublimación', 'Contacto', 'aria-label="Carrito"', 'WhatsApp'], false);
+        $response->assertDontSee('placeholder="Buscar productos"', false);
     }
 
     public function test_header_links_to_every_business_page(): void
