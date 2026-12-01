@@ -1,154 +1,134 @@
 @props(['productsJson' => '[]', 'categories' => null, 'searchQuery' => ''])
 
-<style>
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-fade-in { animation: fadeInUp 0.4s ease-out both; }
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes priceReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-    .price-reveal { animation: priceReveal 0.5s ease-out both; }
-    [x-cloak] { display: none !important; }
-</style>
-
-<div
-    x-data='catalog(@json($productsJson), @json($categories), "{{ $searchQuery }}")'
-    x-init="initSticky()"
-    x-cloak
->
-    <div class="relative pt-28 pb-20 bg-gray-900 overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
-        <div class="relative z-10 max-w-[1600px] mx-auto px-4 md:px-8 text-center pt-8">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-4">Nuestra Tienda</h1>
-            <p class="text-lg text-gray-300 max-w-xl mx-auto mb-8 leading-relaxed">Explora nuestra amplia variedad de productos y encuentra lo que necesitas</p>
-            <div class="relative max-w-lg mx-auto">
-                <input aria-label="Buscar productos" type="text" x-model="searchQuery" placeholder="Buscar en el inventario..." class="w-full px-5 py-4 bg-white border border-white/20 rounded-2xl focus:ring-2 focus:ring-brand focus:border-transparent outline-none text-sm transition-all placeholder:text-gray-500 shadow-lg" />
-            </div>
-        </div>
-    </div>
-
-    <div
-        x-ref="filterBar"
-        :class="sticky ? 'sticky top-20 z-30 shadow-sm border-b border-gray-200' : 'border-b border-gray-100'"
-        class="bg-white/95 backdrop-blur-md transition-all duration-200"
-    >
-        <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-4">
-            <!-- Alineación ajustada para móvil (justify-start) y escritorio (md:justify-center) -->
-            <div class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto scrollbar-hide pb-1 px-2">
-                <template x-for="cat in ['Todos', ...categories.map(c => c.name)]" :key="cat">
-                    <button @click="activeCategory = cat"
-                        :class="activeCategory === cat
-                            ? 'bg-brand text-white ring-1 ring-brand'
-                            : 'bg-white text-gray-600 border border-gray-200 hover:border-brand hover:text-brand'"
-                        class="shrink-0 px-4 py-2 rounded-lg text-xs font-semibold font-mono uppercase tracking-wider transition-all flex items-center gap-1.5">
-                        <span :class="activeCategory === cat ? 'bg-white' : 'bg-gray-300'" class="w-1.5 h-1.5 rounded-full shrink-0"></span>
-                        <span x-text="cat"></span>
-                    </button>
-                </template>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-4 pt-4 border-t border-gray-100">
-                <div class="flex items-center gap-4 flex-wrap">
-                    <p class="text-xs text-gray-500 font-medium">Productos <span class="font-bold text-gray-900" x-text="filteredProducts.length"></span></p>
-                    
-                    <div class="flex items-center gap-2 bg-gray-50 rounded-xl border border-gray-100 px-3 py-1.5">
-                        <span class="text-xs font-mono font-semibold text-gray-500 uppercase tracking-wider">Precio:</span>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs text-gray-500 font-mono">$</span>
-                            <input 
-                                type="number" 
-                                min="0" 
-                                x-model.number="minPrice" aria-label="Precio mínimo" 
-                                placeholder="M&iacute;n" 
-                                class="w-16 px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-mono font-bold text-gray-900 outline-none focus:border-brand focus:ring-1 focus:ring-brand [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                            />
-                            <span class="text-xs text-gray-300 font-mono">&ndash;</span>
-                            <span class="text-xs text-gray-500 font-mono">$</span>
-                            <input 
-                                type="number" 
-                                min="0" 
-                                x-model.number="maxPrice" aria-label="Precio máximo"
-                                placeholder="M&aacute;x" 
-                                class="w-16 px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-mono font-bold text-gray-900 outline-none focus:border-brand focus:ring-1 focus:ring-brand [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                            />
-                        </div>
-                        <button 
-                            x-show="minPrice !== null || maxPrice !== null" 
-                            @click="minPrice = null; maxPrice = null" 
-                            class="text-xs font-mono font-semibold text-gray-500 hover:text-red-500 transition-colors ml-1"
-                            title="Limpiar precio"
-                        >
-                            &times;
-                        </button>
+{{-- @json escapes quotes and apostrophes as "/', so request input cannot close the attribute or the JS string. --}}
+<div x-data='catalog(@json($productsJson), @json($categories), @json((string) $searchQuery))'>
+    <section class="te-mat pt-header" aria-labelledby="tienda-title">
+        <div class="max-w-page mx-auto px-5 md:px-8 lg:px-12 pt-12 pb-14">
+            <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
+                <div class="max-w-[680px]">
+                    <h1 id="tienda-title" class="font-wide font-extrabold text-[clamp(2.25rem,5vw,4rem)] leading-[1] tracking-[-0.025em]">Equipos nuevos para tu casa.</h1>
+                    <p class="mt-5 max-w-[34em] text-lg leading-relaxed text-te-muted">Electrodomésticos, línea blanca, energía solar y más. Compras en línea y te lo llevamos a casa en Santa Clara.</p>
+                </div>
+                <div class="w-full max-w-[460px]">
+                    <label for="tienda-buscar" class="block mb-2 text-sm font-bold">Buscar en la tienda</label>
+                    <div class="relative">
+                        <x-icon name="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-te-muted pointer-events-none" />
+                        <input id="tienda-buscar" type="search" x-model="searchQuery" placeholder="Ej.: lavadora, panel solar"
+                               class="w-full h-14 pl-12 pr-4 bg-white border border-te-rule rounded text-base text-te-ink placeholder:text-te-muted focus:border-te-ink focus:ring-0" />
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="te-ruler" aria-hidden="true"></div>
+    </section>
 
-                <select x-model="sortBy" class="bg-gray-50 border border-gray-100 px-4 py-2 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider outline-none focus:ring-2 focus:ring-brand cursor-pointer text-gray-600">
-                    <option value="relevance">Relevancia</option>
-                    <option value="price-asc">Precio &uarr;</option>
-                    <option value="price-desc">Precio &darr;</option>
-                    <option value="name">A&ndash;Z</option>
-                </select>
+    <div class="lg:sticky lg:top-header z-30 bg-te-ground border-b border-te-line">
+        <div class="max-w-page mx-auto px-5 md:px-8 lg:px-12 py-3">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Filtrar por categoría">
+                <template x-for="cat in ['Todos', ...categories.map(c => c.name)]" :key="cat">
+                    <button type="button" class="te-chip te-chip-soft shrink-0" :aria-pressed="(activeCategory === cat).toString()" @click="activeCategory = cat" x-text="cat"></button>
+                </template>
+            </div>
+
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <p class="text-sm text-te-muted tabular" aria-live="polite"><span class="font-bold text-te-ink" x-text="filteredProducts.length"></span> <span x-text="filteredProducts.length === 1 ? 'producto' : 'productos'"></span></p>
+                    <div class="flex items-center gap-2 text-sm">
+                        <label for="precio-min" class="font-semibold">Desde $</label>
+                        <input id="precio-min" type="number" min="0" inputmode="decimal" x-model.number="minPrice" placeholder="0"
+                               class="w-20 h-11 px-3 bg-white border border-te-rule rounded text-sm tabular focus:border-te-ink focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" />
+                        <label for="precio-max" class="font-semibold">hasta $</label>
+                        <input id="precio-max" type="number" min="0" inputmode="decimal" x-model.number="maxPrice" placeholder="—"
+                               class="w-20 h-11 px-3 bg-white border border-te-rule rounded text-sm tabular focus:border-te-ink focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" />
+                        <button type="button" x-show="minPrice !== null && minPrice !== '' || maxPrice !== null && maxPrice !== ''" x-cloak @click="minPrice = null; maxPrice = null"
+                                class="h-11 px-3 text-sm font-semibold text-te-green-ink underline underline-offset-4">Quitar precio</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-sm">
+                    <label for="ordenar" class="font-semibold">Ordenar por</label>
+                    <select id="ordenar" x-model="sortBy" class="h-11 pl-3 pr-9 bg-white border border-te-rule rounded text-sm focus:border-te-ink focus:ring-0">
+                        <option value="relevance">Más recientes</option>
+                        <option value="price-asc">Precio: menor a mayor</option>
+                        <option value="price-desc">Precio: mayor a menor</option>
+                        <option value="name">Nombre (A–Z)</option>
+                    </select>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="bg-surface pb-24">
-    <div class="max-w-[1600px] mx-auto px-4 md:px-8 py-8">
-        <template x-if="filteredProducts.length === 0">
-            <div class="text-center py-24 bg-white rounded-3xl border border-gray-100 shadow-sm">
-                <div class="w-16 h-16 rounded-2xl bg-brand-50 flex items-center justify-center mx-auto mb-4">
-                    <x-icon name="package" class="w-8 h-8 text-brand" />
+    <section class="bg-te-ground pb-24" aria-label="Productos">
+        <div class="max-w-page mx-auto px-5 md:px-8 lg:px-12 pt-8" x-cloak>
+            <template x-if="filteredProducts.length === 0">
+                <div class="py-20 px-6 bg-white border border-te-line rounded-md text-center">
+                    <x-icon name="package" class="w-10 h-10 mx-auto text-te-muted" />
+                    <h2 class="mt-4 font-wide text-2xl font-extrabold">No encontramos productos</h2>
+                    <p class="mt-2 text-base text-te-muted">Prueba con otra palabra, otra categoría o sin filtro de precio.</p>
+                    <div class="mt-7 flex flex-wrap justify-center gap-3">
+                        <button type="button" @click="activeCategory = 'Todos'; searchQuery = ''; minPrice = null; maxPrice = null" class="te-btn te-btn-line">Quitar filtros</button>
+                        <a href="https://wa.me/5350994365?text={{ rawurlencode('Hola, busco un producto que no encuentro en la tienda.') }}" target="_blank" rel="noopener noreferrer" class="te-btn te-btn-go">
+                            <x-icon name="message-circle" class="w-5 h-5" />
+                            Preguntar por WhatsApp
+                        </a>
+                    </div>
                 </div>
-                <h3 class="text-xl font-display font-bold text-gray-900 mb-2">No se encontraron productos</h3>
-                <p class="text-gray-500 text-sm mb-6">Intenta ajustando los filtros de b&uacute;squeda.</p>
-                <button @click="activeCategory = 'Todos'; searchQuery = ''; minPrice = null; maxPrice = null" class="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors shadow-md shadow-brand/20 font-mono text-xs uppercase tracking-wider">
-                    Limpiar filtros
-                </button>
-            </div>
-        </template>
+            </template>
 
-        <template x-if="filteredProducts.length > 0">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <template x-for="(product, index) in sortedProducts" :key="product.id">
-                    <a :href="'/tienda/producto/' + product.slug"
-                       class="group bg-white rounded-xl border border-gray-100 hover:border-brand/30 hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden animate-fade-in"
-                       :style="{ animationDelay: (index * 40) + 'ms' }">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-gray-50">
-                            <template x-if="product.badge">
-                                <div class="absolute top-3 left-3 z-10 bg-brand text-white text-xs font-mono font-bold uppercase tracking-wider px-2 py-1 rounded-md shadow-md" x-text="product.badge"></div>
-                            </template>
-                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/[0.02] transition-colors duration-500 z-[1]"></div>
-                            <img :src="product.image_url" :alt="product.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
-                        </div>
-
-                        <div class="h-px bg-gradient-to-r from-brand/0 via-brand/20 to-brand/0"></div>
-
-                        <div class="p-4 flex flex-col flex-1 gap-1.5">
-                            <h2 class="text-sm font-display font-bold text-gray-900 leading-snug line-clamp-2" x-text="product.name"></h2>
-                            <p class="text-[11px] text-gray-500 line-clamp-2 leading-relaxed flex-1" x-text="product.description || 'Sin descripci&oacute;n disponible.'"></p>
-                            <div class="mt-auto pt-3">
-                                <div class="flex items-baseline gap-2">
-                                    <span class="text-xl font-mono font-bold text-gray-900 tracking-tight price-reveal" x-text="'$' + Number(product.price).toFixed(2)"></span>
-                                    <template x-if="product.original_price != null">
-                                        <span class="text-xs font-mono text-gray-500 line-through" x-text="'$' + Number(product.original_price).toFixed(2)"></span>
-                                    </template>
-                                </div>
-                                <div class="mt-1.5 flex items-center justify-between">
-                                    <div class="w-8 h-0.5 bg-gradient-to-r from-brand/50 to-transparent rounded-full"></div>
-                                    <span class="text-xs font-semibold text-gray-600 group-hover:text-brand transition-colors flex items-center gap-1">
-                                    Ver producto
-                                    <x-icon name="arrow-right" class="w-3.5 h-3.5" />
-                                </span>
+            <template x-if="filteredProducts.length > 0">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <template x-for="product in sortedProducts" :key="product.id">
+                        <a :href="'/tienda/producto/' + product.slug" class="group flex flex-col h-full bg-white border border-te-line rounded-md overflow-hidden no-underline text-te-ink transition-[border-color,box-shadow] duration-300 hover:border-te-ink hover:shadow-[0_18px_40px_-24px_rgba(20,22,19,0.45)]">
+                            <div class="relative aspect-[4/3] bg-te-ground overflow-hidden">
+                                <template x-if="product.image_url">
+                                    <img :src="product.image_url" :alt="product.name" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                                </template>
+                                <template x-if="!product.image_url">
+                                    <div class="absolute inset-0 grid place-items-center text-te-muted" aria-hidden="true">
+                                        <x-icon name="package" class="w-10 h-10" />
+                                    </div>
+                                </template>
+                                <template x-if="product.badge">
+                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-te-ink text-white text-xs font-bold" x-text="product.badge"></span>
+                                </template>
+                            </div>
+                            <div class="flex flex-col flex-1 p-5">
+                                <h2 class="text-base font-semibold leading-snug line-clamp-2" x-text="product.name"></h2>
+                                <p class="mt-1 text-sm text-te-muted" x-text="product.categoryName"></p>
+                                <div class="mt-auto pt-5 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+                                    <div class="flex items-baseline gap-2 tabular">
+                                        <span class="text-xl font-extrabold" x-text="'$' + Number(product.price).toFixed(2)"></span>
+                                        <template x-if="product.original_price != null">
+                                            <span class="text-sm text-te-muted line-through" x-text="'$' + Number(product.original_price).toFixed(2)"></span>
+                                        </template>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1 text-sm font-semibold text-te-green-ink group-hover:underline">
+                                        Ver
+                                        <x-icon name="arrow-right" class="w-4 h-4" />
+                                    </span>
                                 </div>
                             </div>
-                        </div>
-                    </a>
-                </template>
+                        </a>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <section class="bg-te-dark text-te-ground" aria-labelledby="tienda-ayuda">
+        <div class="max-w-page mx-auto px-5 md:px-8 lg:px-12 py-16 flex flex-wrap items-center justify-between gap-8">
+            <div class="max-w-[620px]">
+                <h2 id="tienda-ayuda" class="font-wide font-extrabold text-[clamp(1.5rem,3vw,2.25rem)] leading-tight">¿Buscas algo que no está aquí?</h2>
+                <p class="mt-3 text-base leading-relaxed text-te-dark-muted">Escríbenos y te decimos si lo tenemos o si lo podemos conseguir. Llevamos tu pedido a domicilio en Santa Clara.</p>
             </div>
-        </template>
-    </div>
-    </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="https://wa.me/5350994365?text={{ rawurlencode('Hola, quiero consultar precios y disponibilidad de un producto.') }}" target="_blank" rel="noopener noreferrer" class="te-btn te-btn-go">
+                    <x-icon name="message-circle" class="w-5 h-5" />
+                    Escribir por WhatsApp
+                </a>
+                <a href="{{ url('/servicio-domicilio') }}" class="te-btn te-btn-dark">Servicio a domicilio</a>
+            </div>
+        </div>
+    </section>
 </div>
 
 @push('scripts')
@@ -162,28 +142,14 @@
             minPrice: null,
             maxPrice: null,
             sortBy: 'relevance',
-            sticky: false,
-            filterBarOffset: null,
-
-            initSticky() {
-                this.$nextTick(() => {
-                    this.filterBarOffset = this.$refs.filterBar.offsetTop;
-                });
-                window.addEventListener('scroll', () => {
-                    if (!this.filterBarOffset && this.$refs.filterBar) {
-                        this.filterBarOffset = this.$refs.filterBar.offsetTop;
-                    }
-                    this.sticky = window.scrollY > (this.filterBarOffset || 300) - 80;
-                });
-            },
 
             get filteredProducts() {
+                const query = this.searchQuery.toLowerCase();
                 return this.products.filter(p => {
                     const price = Number(p.price);
                     const matchCategory = this.activeCategory === 'Todos' || p.categoryName === this.activeCategory;
-                    const matchSearch = p.name.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
-                                       (p.description && p.description.toLowerCase().includes(this.searchQuery.toLowerCase()));
-                    
+                    const matchSearch = p.name.toLowerCase().includes(query) ||
+                        (p.description && p.description.toLowerCase().includes(query));
                     const matchMin = this.minPrice === null || this.minPrice === '' || price >= this.minPrice;
                     const matchMax = this.maxPrice === null || this.maxPrice === '' || price <= this.maxPrice;
 
