@@ -17,181 +17,142 @@
     ];
 @endphp
 
-<section class="tecno-hero" aria-labelledby="tecno-hero-title">
-    <div class="tecno-hero__inner">
-        <div class="tecno-hero__top">
-            <div class="tecno-hero__content">
-                <h1 id="tecno-hero-title" class="tecno-hero__title">{{ $title }}</h1>
+{{-- The logo reveal plays once per browser session; later visits show the mark at rest. --}}
+<script>
+    (function () {
+        var root = document.documentElement;
 
-                <p class="tecno-hero__subtitle">{{ $subtitle }}</p>
+        try {
+            if (window.sessionStorage.getItem('te-reveal-seen')) {
+                root.classList.add('te-reveal-done');
+                return;
+            }
+            window.sessionStorage.setItem('te-reveal-seen', '1');
+        } catch (error) {
+            // Storage unavailable: the reveal plays on every visit.
+        }
 
-                <div class="tecno-hero__actions">
-                    <a class="tecno-hero__cta tecno-hero__cta--store" href="{{ $storeUrl }}">
-                        <x-icon name="shopping-bag" class="tecno-hero__cta-icon" />
-                        {{ $storeText }}
-                    </a>
-                    <a class="tecno-hero__cta tecno-hero__cta--repair" href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer">
-                        <x-icon name="message-circle" class="tecno-hero__cta-icon" />
-                        {{ $repairText }}
-                    </a>
-                </div>
-            </div>
+        // Once it has played, switch it off so crossing the 960px breakpoint
+        // (rotating a tablet, resizing a window) does not start it on the other mark.
+        function finish(event) {
+            if (event.animationName === 'te-mark-spark' || event.animationName === 'te-mark-fade') {
+                root.classList.add('te-reveal-done');
+                document.removeEventListener('animationend', finish);
+            }
+        }
 
-            <div class="tecno-hero__visual" aria-hidden="true">
-                <svg class="tecno-hero__illustration" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="40" y="60" width="440" height="300" rx="18" fill="rgba(13,17,23,0.6)" stroke="rgba(110,201,104,0.35)" stroke-width="1.5" />
-                    <rect x="70" y="90" width="380" height="240" rx="10" fill="rgba(110,201,104,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-
-                    <path d="M90 120 H200 V180 H320" stroke="#6EC968" stroke-width="2" stroke-linecap="round" />
-                    <path d="M90 200 H160 V260 H260 V300" stroke="#F2C14E" stroke-width="2" stroke-linecap="round" />
-                    <path d="M340 120 V180 H420" stroke="#6EC968" stroke-width="2" stroke-linecap="round" />
-                    <path d="M300 240 H420 V300" stroke="#F2C14E" stroke-width="2" stroke-linecap="round" />
-
-                    <circle cx="200" cy="180" r="5" fill="#6EC968" />
-                    <circle cx="320" cy="180" r="5" fill="#6EC968" />
-                    <circle cx="160" cy="260" r="5" fill="#F2C14E" />
-                    <circle cx="260" cy="300" r="5" fill="#F2C14E" />
-                    <circle cx="420" cy="180" r="5" fill="#6EC968" />
-                    <circle cx="300" cy="240" r="5" fill="#F2C14E" />
-
-                    <rect x="210" y="150" width="100" height="70" rx="6" fill="rgba(110,201,104,0.12)" stroke="#6EC968" stroke-width="1.5" />
-                    <text x="260" y="190" text-anchor="middle" fill="#ffffff" font-size="12" font-family="Space Grotesk, Figtree, system-ui" font-weight="600">TE</text>
-
-                    <rect x="150" y="270" width="220" height="12" rx="6" fill="rgba(255,255,255,0.15)" />
-                    <rect x="180" y="230" width="160" height="40" rx="4" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
-                    <circle cx="260" cy="250" r="6" fill="#6EC968" opacity="0.8" />
-                </svg>
-            </div>
-        </div>
-
-        <ul class="tecno-hero__benefits">
-            @foreach ($benefits as [$icon, $label])
-                <li class="tecno-hero__benefit">
-                    <x-icon :name="$icon" class="tecno-hero__benefit-icon" />
-                    <span>{{ $label }}</span>
-                </li>
-            @endforeach
-        </ul>
-    </div>
-</section>
+        document.addEventListener('animationend', finish);
+    })();
+</script>
 
 <style>
     .tecno-hero {
         --hero-ink: #0D1117;
-        --hero-brand: #357A30;
-        --hero-brand-hover: #2B6527;
-        --hero-accent: #6EC968;
+        --hero-green: #46A040; /* logo green; ink text on it is 5.7:1 */
+        --hero-green-hover: #5DBB55;
+        --hero-ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --hero-cut: 60px; /* action bar height; its 45-degree seam runs this far horizontally */
+        --hero-cut-gap: calc(var(--hero-cut) * 0.375); /* seam width in the logo's proportion (36 of 96 units) */
         position: relative;
         overflow: hidden;
         color: #ffffff;
         background: var(--hero-ink);
-        padding-top: clamp(112px, 12vw, 136px);
-        padding-bottom: clamp(40px, 6vw, 64px);
+        padding-top: clamp(120px, 11vw, 152px);
+        padding-bottom: clamp(40px, 5vw, 64px);
     }
 
+    .tecno-hero ::selection {
+        background: var(--hero-green);
+        color: var(--hero-ink);
+    }
+
+    /* Same grid as the header and the rest of the page: 1600px max, 16px / 32px gutters. */
     .tecno-hero__inner {
-        max-width: 1280px;
+        max-width: 1600px;
         margin: 0 auto;
-        padding-left: 24px;
-        padding-right: 24px;
+        padding: 0 16px;
         display: flex;
         flex-direction: column;
-        gap: 48px;
+        gap: clamp(40px, 5vw, 56px);
+    }
+
+    @media (min-width: 768px) {
+        .tecno-hero__inner {
+            padding: 0 32px;
+        }
     }
 
     .tecno-hero__top {
-        display: flex;
-        flex-direction: column;
+        display: grid;
         gap: 40px;
-    }
-
-    .tecno-hero__content {
-        max-width: 660px;
     }
 
     .tecno-hero__visual {
         display: none;
-        align-items: center;
-        justify-content: center;
     }
 
     .tecno-hero__title {
+        max-width: 12em; /* keeps "energía solar" on one line: three phrase-shaped lines on desktop */
         margin: 0 0 20px;
         font-family: 'Space Grotesk', 'Figtree', system-ui, sans-serif;
-        font-size: clamp(2.2rem, 5vw, 3.75rem);
+        font-size: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
         font-weight: 700;
-        line-height: 1.05;
-        letter-spacing: -0.03em;
+        line-height: 1.04;
+        letter-spacing: -0.035em;
         text-wrap: balance;
+        overflow-wrap: break-word;
     }
 
     .tecno-hero__subtitle {
         margin: 0 0 36px;
+        max-width: 46ch;
         color: rgba(255, 255, 255, 0.78);
-        font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+        font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
         line-height: 1.6;
-        max-width: 48ch;
+        text-wrap: pretty;
     }
 
     .tecno-hero__actions {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        max-width: 560px;
+        gap: 10px;
+        max-width: 600px;
     }
 
     .tecno-hero__cta {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 4px 10px;
+        gap: 10px;
         min-height: 56px;
         padding: 14px 20px;
-        border-radius: 12px;
+        border-radius: 3px;
+        background: var(--hero-green);
+        color: var(--hero-ink);
         font-size: 1rem;
         font-weight: 700;
         line-height: 1.2;
         text-align: center;
         text-decoration: none;
-        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-color 180ms var(--hero-ease);
+    }
+
+    .tecno-hero__cta:hover {
+        background: var(--hero-green-hover);
+    }
+
+    .tecno-hero__cta:focus-visible {
+        background: #ffffff;
+        outline: 3px solid var(--hero-ink);
+        outline-offset: -6px;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
     }
 
     .tecno-hero__cta-icon {
         width: 20px;
         height: 20px;
         flex-shrink: 0;
-    }
-
-    .tecno-hero__cta--store {
-        background: var(--hero-brand);
-        color: #ffffff;
-    }
-
-    .tecno-hero__cta--store:hover {
-        background: var(--hero-brand-hover);
-        transform: translateY(-1px);
-    }
-
-    .tecno-hero__cta--repair {
-        background: #ffffff;
-        color: var(--hero-ink);
-    }
-
-    .tecno-hero__cta--repair:hover {
-        background: #ECF8EF;
-        transform: translateY(-1px);
-    }
-
-    .tecno-hero__cta:focus-visible {
-        outline: 2px solid var(--hero-accent);
-        outline-offset: 3px;
-    }
-
-    .tecno-hero__illustration {
-        width: 100%;
-        max-width: 480px;
-        height: auto;
     }
 
     .tecno-hero__benefits {
@@ -217,25 +178,69 @@
         width: 20px;
         height: 20px;
         flex-shrink: 0;
-        color: var(--hero-accent);
+        color: var(--hero-green);
+    }
+
+    @media (max-width: 480px) {
+        .tecno-hero__benefits {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* From 600px the two actions read like the logo's top stroke: one bar split by its 45-degree cut. */
+    @media (min-width: 600px) {
+        .tecno-hero__actions {
+            display: flex;
+            gap: 0;
+        }
+
+        .tecno-hero__cta {
+            flex: 1 1 0;
+            min-width: 0;
+            height: var(--hero-cut);
+            min-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-radius: 0;
+            white-space: nowrap;
+        }
+
+        .tecno-hero__cta--store {
+            padding-right: calc(var(--hero-cut) / 2 + 16px);
+            clip-path: polygon(0 0, 100% 0, calc(100% - var(--hero-cut)) 100%, 0 100%);
+        }
+
+        .tecno-hero__cta--repair {
+            margin-left: calc(var(--hero-cut-gap) - var(--hero-cut));
+            padding-left: calc(var(--hero-cut) / 2 + 16px);
+            clip-path: polygon(var(--hero-cut) 0, 100% 0, 100% 100%, 0 100%);
+        }
     }
 
     @media (min-width: 960px) {
-        .tecno-hero__top {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            gap: 48px;
+        /* The mark fills its column (3/8 of the row) up to 440px. The action bar takes the height of
+           the mark's strokes (96 of 576 units) and the columns align to the bottom, so the bar runs
+           on the same line as the E's bottom arm. */
+        .tecno-hero {
+            --hero-mark-width: min(440px, calc((min(100vw, 1600px) - 128px) * 0.375));
+            --hero-cut: calc(var(--hero-mark-width) / 6);
         }
 
-        .tecno-hero__content {
-            flex: 1.2;
+        .tecno-hero__top {
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+            align-items: end;
+            gap: 64px;
         }
 
         .tecno-hero__visual {
             display: flex;
-            flex: 1;
-            min-width: 0;
+            justify-content: flex-end;
+        }
+
+        .te-mark--hero {
+            width: var(--hero-mark-width);
+            height: auto;
+            overflow: visible;
         }
 
         .tecno-hero__benefits {
@@ -243,20 +248,158 @@
         }
     }
 
-    @media (max-width: 480px) {
-        .tecno-hero__actions,
-        .tecno-hero__benefits {
-            grid-template-columns: 1fr;
+    /* Logo reveal: the T and the E slide along the cut in opposite directions and lock,
+       then a light runs down the cut. Desktop animates the hero mark; smaller screens hide
+       that mark, so the header mark carries the same moment there. */
+    .te-mark__spark {
+        fill: none;
+        stroke: #DDF7D9;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+
+    .te-mark--hero .te-mark__spark {
+        stroke-width: 4;
+    }
+
+    /* Opacity arrives fast and on its own curve, so most of the slide happens in plain sight. */
+    @keyframes te-mark-appear {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes te-mark-t {
+        from {
+            transform: translate(150px, -150px);
+        }
+
+        to {
+            transform: none;
+        }
+    }
+
+    @keyframes te-mark-e {
+        from {
+            transform: translate(-150px, 150px);
+        }
+
+        to {
+            transform: none;
+        }
+    }
+
+    @keyframes te-mark-spark {
+        0% {
+            opacity: 1;
+            stroke-dashoffset: 1;
+        }
+
+        55% {
+            opacity: 1;
+            stroke-dashoffset: 0;
+        }
+
+        100% {
+            opacity: 0;
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @keyframes te-mark-fade {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html:not(.te-reveal-done) .te-mark--hero .te-mark__t {
+            animation: te-mark-appear 180ms ease-out both, te-mark-t 700ms cubic-bezier(0.25, 1, 0.5, 1) both;
+        }
+
+        html:not(.te-reveal-done) .te-mark--hero .te-mark__e {
+            animation: te-mark-appear 180ms ease-out 60ms both, te-mark-e 700ms cubic-bezier(0.25, 1, 0.5, 1) 60ms both;
+        }
+
+        html:not(.te-reveal-done) .te-mark--hero .te-mark__spark {
+            animation: te-mark-spark 640ms cubic-bezier(0.33, 1, 0.68, 1) 420ms both;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .tecno-hero__cta {
-            transition: none;
+        html:not(.te-reveal-done) .te-mark--hero {
+            animation: te-mark-fade 400ms ease-out both;
+        }
+    }
+
+    @media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
+        .te-mark--header {
+            overflow: visible;
         }
 
-        .tecno-hero__cta:hover {
-            transform: none;
+        html:not(.te-reveal-done) .te-mark--header .te-mark__t {
+            animation: te-mark-appear 180ms ease-out both, te-mark-t 700ms cubic-bezier(0.25, 1, 0.5, 1) both;
+        }
+
+        html:not(.te-reveal-done) .te-mark--header .te-mark__e {
+            animation: te-mark-appear 180ms ease-out 60ms both, te-mark-e 700ms cubic-bezier(0.25, 1, 0.5, 1) 60ms both;
+        }
+
+        html:not(.te-reveal-done) .te-mark--header .te-mark__spark {
+            stroke-width: 18;
+            animation: te-mark-spark 640ms cubic-bezier(0.33, 1, 0.68, 1) 420ms both;
+        }
+    }
+
+    @media (max-width: 959px) and (prefers-reduced-motion: reduce) {
+        html:not(.te-reveal-done) .te-mark--header {
+            animation: te-mark-fade 400ms ease-out both;
         }
     }
 </style>
+
+<section class="tecno-hero" aria-labelledby="tecno-hero-title">
+    <div class="tecno-hero__inner">
+        <div class="tecno-hero__top">
+            <div class="tecno-hero__content">
+                <h1 id="tecno-hero-title" class="tecno-hero__title">{{ $title }}</h1>
+
+                <p class="tecno-hero__subtitle">{{ $subtitle }}</p>
+
+                <div class="tecno-hero__actions">
+                    <a class="tecno-hero__cta tecno-hero__cta--store" href="{{ $storeUrl }}">
+                        <x-icon name="shopping-bag" class="tecno-hero__cta-icon" />
+                        {{ $storeText }}
+                    </a>
+                    <a class="tecno-hero__cta tecno-hero__cta--repair" href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer">
+                        <x-icon name="message-circle" class="tecno-hero__cta-icon" />
+                        {{ $repairText }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="tecno-hero__visual" aria-hidden="true">
+                <x-logo-mark variant="flat" class="te-mark--hero" />
+            </div>
+        </div>
+
+        <ul class="tecno-hero__benefits">
+            @foreach ($benefits as [$icon, $label])
+                <li class="tecno-hero__benefit">
+                    <x-icon :name="$icon" class="tecno-hero__benefit-icon" />
+                    <span>{{ $label }}</span>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+</section>

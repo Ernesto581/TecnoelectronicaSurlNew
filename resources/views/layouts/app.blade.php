@@ -31,9 +31,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;900&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
     
-    <link rel="stylesheet" href="/build/assets/app-Dxisqvbn.css" />
+    <link rel="stylesheet" href="/build/assets/app-BYZucKfx.css" />
     <script type="module" src="/build/assets/app-CiglKQh9.js"></script>
 
     <script type="application/ld+json">
@@ -45,7 +45,7 @@
     }
     </script>
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased text-te-ink">
     <x-header />
 
     <main>
