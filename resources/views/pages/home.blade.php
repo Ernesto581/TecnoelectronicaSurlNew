@@ -47,17 +47,7 @@
 
 @section('content')
 <div class="te-has-intro bg-te-ground" data-te-home>
-    {{-- Play the intro once per browser session; "Repetir intro" in the footer replays it. Runs before the overlay paints. --}}
-    <script>
-        try {
-            if (sessionStorage.getItem('te-intro-seen')) {
-                document.documentElement.classList.add('te-intro-skip');
-            } else {
-                sessionStorage.setItem('te-intro-seen', '1');
-            }
-        } catch (e) {}
-    </script>
-
+    {{-- The logo reveal plays on every load of the home page (skipped only for prefers-reduced-motion). --}}
     <div aria-hidden="true">
         <div class="te-intro-edge"></div>
         <div class="te-intro">
@@ -329,16 +319,5 @@
             },
         };
     }
-
-    // Restarts the intro: dropping and re-adding the class restarts every CSS animation tied to it.
-    window.teReplayIntro = function () {
-        const root = document.querySelector('[data-te-home]');
-        if (!root) return;
-        document.documentElement.classList.remove('te-intro-skip');
-        root.classList.remove('te-has-intro');
-        void root.offsetWidth;
-        root.classList.add('te-has-intro');
-        window.scrollTo({ top: 0 });
-    };
 </script>
 @endpush

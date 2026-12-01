@@ -47,6 +47,16 @@ class RedesignPagesTest extends TestCase
         $this->get('/')->assertOk()->assertSee('te-intro', false);
     }
 
+    public function test_intro_plays_on_every_load_without_a_replay_button(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertDontSee('te-intro-seen', false);
+        $response->assertDontSee('te-intro-skip', false);
+        $response->assertDontSee('Repetir intro');
+    }
+
     public function test_header_links_to_every_business_page(): void
     {
         $response = $this->get('/tienda');

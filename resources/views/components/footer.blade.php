@@ -46,12 +46,6 @@
 
         <div class="mt-14 pt-6 border-t border-te-dark-line flex flex-wrap items-center justify-between gap-4">
             <p class="text-[13px] text-te-dark-muted">&copy; {{ date('Y') }} Tecnoelectronica SURL. Todos los derechos reservados.</p>
-            @if (request()->is('/'))
-                <button type="button" onclick="window.teReplayIntro && window.teReplayIntro()" class="te-btn te-btn-dark te-btn-sm text-sm">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
-                    Repetir intro
-                </button>
-            @endif
         </div>
     </div>
 </footer>
