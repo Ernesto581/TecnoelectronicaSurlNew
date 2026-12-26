@@ -4,7 +4,7 @@
     'storeText' => 'Ver la tienda',
     'storeUrl' => null,
     'repairText' => 'Reparar por WhatsApp',
-    'whatsappUrl' => 'https://wa.me/5350994365?text=Hola%2C%20quiero%20solicitar%20una%20reparaci%C3%B3n',
+    'whatsappUrl' => 'https://wa.me/5350901787?text=Hola%2C%20quiero%20solicitar%20una%20reparaci%C3%B3n',
 ])
 
 @php

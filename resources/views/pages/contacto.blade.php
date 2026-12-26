@@ -62,11 +62,8 @@
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900">WhatsApp</h3>
                                 <div class="space-y-1 mt-1">
-                                    <a href="https://wa.me/5350994365" target="_blank" class="text-sm text-brand font-medium hover:underline block">
-                                        +53 50994365
-                                    </a>
-                                    <a href="https://wa.me/5350927120" target="_blank" class="text-sm text-brand font-medium hover:underline block">
-                                        +53 50927120
+                                    <a href="https://wa.me/5350901787" target="_blank" class="text-sm text-brand font-medium hover:underline block">
+                                        +53 5090 1787
                                     </a>
                                 </div>
                             </div>

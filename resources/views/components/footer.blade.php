@@ -9,7 +9,7 @@
                         <span class="mt-[5px] text-[11px] font-bold tracking-[0.24em] text-te-green-soft">SURL</span>
                     </span>
                 </a>
-                <p class="mt-5 text-[15px] leading-relaxed text-te-dark-muted">Taller de reparación de equipos electrónicos, tienda y sublimación en Santa Clara, Villa Clara, Cuba.</p>
+                <p class="mt-5 text-[15px] leading-relaxed text-te-dark-muted">Reparación de PC e impresoras Epson EcoTank, y paneles solares llave en mano en Santa Clara, Villa Clara, Cuba.</p>
                 <p class="mt-4 text-[15px] leading-relaxed text-te-dark-muted">Calle Cuba No. 367, Sur, entre Carretera Central y Serafín Sánchez.</p>
             </div>
 
@@ -17,9 +17,7 @@
                 <h2 class="text-sm font-bold text-te-green-soft mb-3">Explorar</h2>
                 <ul class="flex flex-col">
                     <li><a href="{{ url('/') }}#reparaciones" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Reparaciones</a></li>
-                    <li><a href="{{ route('store.index') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Tienda</a></li>
-                    <li><a href="{{ route('sublimation') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Sublimación</a></li>
-                    <li><a href="{{ url('/servicio-domicilio') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Servicio a domicilio</a></li>
+                    <li><a href="{{ url('/') }}#solar" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Paneles solares</a></li>
                     <li><a href="{{ url('/quienes-somos') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Quiénes somos</a></li>
                 </ul>
             </nav>
@@ -29,7 +27,6 @@
                 <ul class="flex flex-col">
                     <li><a href="{{ url('/terminos-y-condiciones') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Términos y condiciones</a></li>
                     <li><a href="{{ url('/condiciones-de-venta') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Condiciones de venta</a></li>
-                    <li><a href="{{ url('/plazos-de-entrega') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Plazos de entrega</a></li>
                     <li><a href="{{ url('/politica-de-devoluciones') }}" class="inline-block py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline">Política de devoluciones</a></li>
                 </ul>
             </nav>
@@ -37,8 +34,7 @@
             <div>
                 <h2 class="text-sm font-bold text-te-green-soft mb-3">Contacto</h2>
                 <ul class="flex flex-col tabular">
-                    <li><a href="https://wa.me/5350994365" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline"><x-icon name="message-circle" class="w-4 h-4 text-te-green-soft" />+53 5099 4365</a></li>
-                    <li><a href="https://wa.me/5350927120" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline"><x-icon name="message-circle" class="w-4 h-4 text-te-green-soft" />+53 5092 7120</a></li>
+                    <li><a href="https://wa.me/5350901787" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline"><x-icon name="message-circle" class="w-4 h-4 text-te-green-soft" />+53 5090 1787</a></li>
                     <li><a href="mailto:tecnoelectronicasurl@gmail.com" class="inline-flex items-center gap-2 py-1.5 text-[15px] text-[#E4E7DF] no-underline hover:underline [overflow-wrap:anywhere]"><x-icon name="mail" class="w-4 h-4 text-te-green-soft shrink-0" />tecnoelectronicasurl@gmail.com</a></li>
                 </ul>
             </div>

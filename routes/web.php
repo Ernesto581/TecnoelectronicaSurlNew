@@ -10,22 +10,10 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\UserController;
-use App\Models\Category;
-use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('pages.home', [
-        'featuredProducts' => Product::with('category')
-            ->where('is_active', true)
-            ->where('is_featured', true)
-            ->where('stock', '>', 0)
-            ->latest()
-            ->take(4)
-            ->get(),
-    ]);
-});
+Route::view('/', 'pages.home');
 
 // Authenticated + verified customer routes
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -33,28 +21,35 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::prefix('pedidos')->name('pedidos.')->group(function () {
+        Route::get('/', [OrderController::class, 'customerOrders'])->name('index');
+        Route::get('/{order}', [OrderController::class, 'customerShow'])->name('show');
+        Route::post('/{order}/cancelar', [OrderController::class, 'customerCancel'])->name('cancel');
+    });
+});
+
+// Online store, closed unless app.store_enabled is on (see EnsureStoreEnabled)
+Route::middleware('store')->group(function () {
+    Route::get('/tienda', [StoreController::class, 'index'])->name('store.index');
+    Route::get('/tienda/producto/{product}', [StoreController::class, 'show'])->name('store.product.show');
+    Route::get('/tienda/{category:slug}', [StoreController::class, 'category'])->name('store.category.show');
+    Route::view('/servicio-domicilio', 'pages.servicio-domicilio');
+});
+
+Route::middleware(['store', 'auth', 'verified'])->group(function () {
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
     Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.destroy');
     Route::post('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
 
-    Route::prefix('pedidos')->name('pedidos.')->group(function () {
-        Route::get('/', [OrderController::class, 'customerOrders'])->name('index');
-        Route::get('/{order}', [OrderController::class, 'customerShow'])->name('show');
-        Route::post('/{order}/cancelar', [OrderController::class, 'customerCancel'])->name('cancel');
-    });
-
     Route::post('/tienda/producto/{product}/review', [ReviewController::class, 'store'])
         ->name('store.product.review');
 });
 
-Route::get('/tienda', [StoreController::class, 'index'])->name('store.index');
-Route::get('/tienda/producto/{product}', [StoreController::class, 'show'])->name('store.product.show');
-Route::get('/tienda/{category:slug}', [StoreController::class, 'category'])->name('store.category.show');
+// The sublimation service was discontinued; keep old links working.
+Route::redirect('/sublimacion', '/');
 
-Route::view('/sublimacion', 'pages.sublimacion')->name('sublimation');
-Route::view('/servicio-domicilio', 'pages.servicio-domicilio');
 Route::view('/quienes-somos', 'pages.quienes-somos');
 Route::view('/terminos-y-condiciones', 'pages.terminos');
 Route::view('/servicios', 'pages.servicios');
@@ -74,15 +69,11 @@ Route::get('/sitemap.xml', function () {
     $base = config('app.url');
     $pages = [
         ['loc' => '/', 'priority' => '1.0'],
-        ['loc' => '/tienda', 'priority' => '0.9'],
-        ['loc' => '/sublimacion', 'priority' => '0.8'],
-        ['loc' => '/servicio-domicilio', 'priority' => '0.8'],
         ['loc' => '/quienes-somos', 'priority' => '0.7'],
         ['loc' => '/contacto', 'priority' => '0.7'],
         ['loc' => '/login', 'priority' => '0.5'],
         ['loc' => '/terminos-y-condiciones', 'priority' => '0.4'],
         ['loc' => '/condiciones-de-venta', 'priority' => '0.4'],
-        ['loc' => '/plazos-de-entrega', 'priority' => '0.4'],
         ['loc' => '/politica-de-devoluciones', 'priority' => '0.4'],
     ];
 

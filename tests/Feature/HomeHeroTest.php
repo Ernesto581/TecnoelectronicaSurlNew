@@ -9,14 +9,14 @@ class HomeHeroTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_hero_presents_store_and_repair_as_equal_actions(): void
+    public function test_hero_offers_repair_and_solar_actions(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('href="' . route('store.index') . '"', false);
-        $response->assertSee('Ver la tienda');
-        $response->assertSee('https://wa.me/5350994365', false);
+        $response->assertSee('href="#solar"', false);
+        $response->assertSee('Quiero paneles solares');
+        $response->assertSee('https://wa.me/5350901787', false);
         $response->assertSee('Solicitar reparación');
         $response->assertSee('Enviar por WhatsApp');
     }
@@ -28,7 +28,7 @@ class HomeHeroTest extends TestCase
 
     public function test_pages_draw_the_logo_as_inline_svg_instead_of_the_heavy_png(): void
     {
-        foreach (['/', '/tienda'] as $path) {
+        foreach (['/', '/contacto'] as $path) {
             $this->get($path)
                 ->assertOk()
                 ->assertDontSee('/logo.png', false)

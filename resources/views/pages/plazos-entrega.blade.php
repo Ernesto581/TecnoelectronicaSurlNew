@@ -13,7 +13,7 @@
             <h2 class="text-xl font-bold text-gray-900 mt-8">3. Costo de envío</h2>
             <p class="text-gray-600 leading-relaxed">El costo de envío se calcula según la distancia y el peso del pedido. Te informaremos el costo antes de confirmar la compra.</p>
             <h2 class="text-xl font-bold text-gray-900 mt-8">4. Seguimiento</h2>
-            <p class="text-gray-600 leading-relaxed">Puedes dar seguimiento a tu pedido a través de nuestro WhatsApp al +53 50994365.</p>
+            <p class="text-gray-600 leading-relaxed">Puedes dar seguimiento a tu pedido a través de nuestro WhatsApp al +53 5090 1787.</p>
         </div>
     </div>
 </div>

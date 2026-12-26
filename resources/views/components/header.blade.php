@@ -1,19 +1,24 @@
 @php
     // Count items in the user's active cart
     $cartCount = 0;
-    if (auth()->check()) {
+    if (config('app.store_enabled') && auth()->check()) {
         $cart = auth()->user()->cart();
         $cartCount = $cart ? $cart->items()->count() : 0;
     }
 
+    $storeEnabled = config('app.store_enabled');
+
     $links = [
         ['label' => 'Reparaciones', 'href' => url('/') . '#reparaciones', 'active' => false],
-        ['label' => 'Tienda', 'href' => route('store.index'), 'active' => request()->is('tienda*')],
-        ['label' => 'Sublimación', 'href' => route('sublimation'), 'active' => request()->is('sublimacion')],
+        ['label' => 'Paneles solares', 'href' => url('/') . '#solar', 'active' => false],
         ['label' => 'Contacto', 'href' => url('/contacto'), 'active' => request()->is('contacto')],
     ];
 
-    $whatsapp = 'https://wa.me/5350994365?text=' . rawurlencode('Hola, Tecnoelectronica. Tengo una consulta.');
+    if ($storeEnabled) {
+        array_splice($links, 1, 0, [['label' => 'Tienda', 'href' => route('store.index'), 'active' => request()->is('tienda*')]]);
+    }
+
+    $whatsapp = 'https://wa.me/5350901787?text=' . rawurlencode('Hola, Tecnoelectronica. Tengo una consulta.');
 @endphp
 
 {{-- Sits on the same workbench grid as the page heroes; the bottom border only appears once the page scrolls. --}}
@@ -42,12 +47,14 @@
         </nav>
 
         <div class="justify-self-end flex items-center gap-1.5 shrink-0">
+            @if ($storeEnabled)
             <a href="{{ route('cart.index') }}" aria-label="Carrito" @click="mobileOpen = false" class="relative grid place-items-center w-11 h-11 rounded-full text-te-ink hover:bg-white transition-colors">
                 <x-icon name="shopping-cart" class="w-5 h-5" />
                 <template x-if="cartCount > 0">
                     <span class="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-te-green text-te-ink text-[11px] font-bold tabular grid place-items-center" x-text="cartCount > 99 ? '99+' : cartCount"></span>
                 </template>
             </a>
+            @endif
 
             <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="te-btn te-btn-line te-btn-sm ml-2 hidden lg:inline-flex">
                 <x-icon name="message-circle" class="w-[18px] h-[18px]" />
@@ -74,7 +81,9 @@
                 <a href="{{ $link['href'] }}" @click="mobileOpen = false" @if ($link['active']) aria-current="page" @endif
                    class="px-5 py-4 text-base font-medium no-underline border-b border-te-line {{ $link['active'] ? 'text-te-green-ink' : 'text-te-ink' }}">{{ $link['label'] }}</a>
             @endforeach
+            @if ($storeEnabled)
             <a href="{{ route('cart.index') }}" @click="mobileOpen = false" class="px-5 py-4 text-base font-medium text-te-ink no-underline border-b border-te-line">Carrito</a>
+            @endif
             @auth
                 <a href="{{ route('profile.edit') }}" @click="mobileOpen = false" class="px-5 py-4 text-base font-medium text-te-ink no-underline border-b border-te-line">Mi cuenta</a>
             @else

@@ -6,13 +6,13 @@
     
     <title>Tecnoelectrónica SURL</title>
 
-    <meta name="description" content="Tu tienda todo en uno: desde desarrollo de software a la medida hasta electrodomésticos y productos alimenticios. Soluciones globales para tu hogar y negocio.">
+    <meta name="description" content="Reparación de PC e impresoras Epson EcoTank, y paneles solares llave en mano en Santa Clara.">
 
     <meta property="og:site_name" content="Tecnoelectrónica SURL">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request()->url() }}">
     <meta property="og:title" content="Tecnoelectrónica SURL — Creatividad y suministros a su alcance">
-    <meta property="og:description" content="Tu tienda todo en uno: desde desarrollo de software a la medida hasta electrodomésticos y productos alimenticios. Soluciones globales para tu hogar y negocio.">
+    <meta property="og:description" content="Reparación de PC e impresoras Epson EcoTank, y paneles solares llave en mano en Santa Clara.">
     <meta property="og:image" content="{{ url('/opengraph.png') }}">
     <meta property="og:image:width" content="1671">
     <meta property="og:image:height" content="941">
@@ -20,7 +20,7 @@
     <meta property="og:locale" content="es_CU">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tecnoelectrónica SURL — Creatividad y suministros a su alcance">
-    <meta name="twitter:description" content="Tu tienda todo en uno: desde desarrollo de software a la medida hasta electrodomésticos y productos alimenticios. Soluciones globales para tu hogar y negocio.">
+    <meta name="twitter:description" content="Reparación de PC e impresoras Epson EcoTank, y paneles solares llave en mano en Santa Clara.">
     <meta name="twitter:image" content="{{ url('/opengraph.png') }}">
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
     
-    <link rel="stylesheet" href="/build/assets/app-CgEulqMO.css" />
+    <link rel="stylesheet" href="/build/assets/app-d95NQxHV.css" />
     <script type="module" src="/build/assets/app-CiglKQh9.js"></script>
 
     <script type="application/ld+json">

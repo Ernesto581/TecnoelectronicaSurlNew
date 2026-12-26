@@ -5,7 +5,7 @@
         ? (Str::startsWith($product->image_url, 'http') ? $product->image_url : Storage::url($product->image_url))
         : null;
     $badge = $product->badge instanceof \BackedEnum ? $product->badge->value : $product->badge;
-    $askUrl = 'https://wa.me/5350994365?text=' . rawurlencode('Hola, quiero preguntar por este producto: ' . $product->name);
+    $askUrl = 'https://wa.me/5350901787?text=' . rawurlencode('Hola, quiero preguntar por este producto: ' . $product->name);
     $inStock = $product->stock > 0;
 @endphp
 

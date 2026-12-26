@@ -6,7 +6,7 @@
     <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
     <div class="relative z-10 max-w-[1600px] mx-auto px-4 md:px-8 text-center pt-8">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white tracking-tight mb-6">Quiénes <span class="text-brand">Somos</span></h1>
-        <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">Descubre la solución definitiva para todas tus necesidades tecnológicas. Somos tu aliado confiable en venta, reparación y asesoramiento experto.</p>
+        <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">Descubre la solución definitiva para todas tus necesidades tecnológicas. Somos tu aliado confiable en reparación y asesoramiento experto.</p>
     </div>
 </div>
 
@@ -17,7 +17,7 @@
                 <h2 class="text-brand font-bold tracking-wider uppercase text-sm mb-3">Nuestra Propuesta</h2>
                 <h3 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mb-6 tracking-tight">Soluciones tecnológicas con compromiso y excelencia</h3>
                 <div class="text-lg text-gray-600 leading-relaxed">
-                    <p>Descubre la solución definitiva para todas tus necesidades tecnológicas con TecnoElectrónica SURL. Somos tu aliado confiable en la venta y reparación de equipos de computación. TecnoElectrónica SURL te ofrece diagnósticos precisos, reparaciones eficientes y asesoramiento experto para que vuelvas al trabajo sin demoras. Confía en nosotros para mantener tu tecnología en perfectas condiciones, asegurar tu productividad y proporcionarte la mejor experiencia posible. ¡Tu satisfacción es nuestra prioridad!</p>
+                    <p>Descubre la solución definitiva para todas tus necesidades tecnológicas con TecnoElectrónica SURL. Somos tu aliado confiable en la reparación de equipos de computación. TecnoElectrónica SURL te ofrece diagnósticos precisos, reparaciones eficientes y asesoramiento experto para que vuelvas al trabajo sin demoras. Confía en nosotros para mantener tu tecnología en perfectas condiciones, asegurar tu productividad y proporcionarte la mejor experiencia posible. ¡Tu satisfacción es nuestra prioridad!</p>
                 </div>
             </div>
             <div class="relative rounded-3xl overflow-hidden shadow-2xl h-[400px]">
@@ -31,7 +31,7 @@
                 @php
                 $values = [
                     (object)['icon' => 'wrench', 'title' => 'Reparación', 'desc' => 'Diagnósticos precisos y reparaciones eficientes para que vuelvas al trabajo sin demoras.'],
-                    (object)['icon' => 'shield-check', 'title' => 'Confiabilidad', 'desc' => 'Equipos de computación de calidad y soporte post-venta que respaldan cada compra.'],
+                    (object)['icon' => 'shield-check', 'title' => 'Confiabilidad', 'desc' => 'Te explicamos la falla y el costo antes de reparar, y respaldamos cada trabajo con garantía.'],
                     (object)['icon' => 'target', 'title' => 'Asesoría', 'desc' => 'Acompañamiento experto para mantener tu tecnología en perfectas condiciones.'],
                     (object)['icon' => 'users', 'title' => 'Compromiso', 'desc' => 'Tu satisfacción es nuestra prioridad. Trabajamos para asegurar tu productividad.'],
                 ];
@@ -49,9 +49,9 @@
         </div>
 
         <div class="mt-16 text-center">
-            <a href="{{ route('store.index') }}"
+            <a href="{{ url('/') }}#reparaciones"
                class="inline-flex px-8 py-4 bg-brand text-white font-bold rounded-full hover:bg-brand-700 transition-colors shadow-md shadow-brand/20">
-                Explorar tienda
+                Pedir una reparación
             </a>
         </div>
     </div>

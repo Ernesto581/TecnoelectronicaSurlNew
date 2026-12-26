@@ -133,6 +133,9 @@ return [
     |
     */
 
+    // Online store (catalog, cart, delivery page). Off: visitors are sent to the home page; products, orders and admin stay.
+    'store_enabled' => filter_var(env('STORE_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+
     'cart_enabled' => filter_var(env('CART_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
 
     'reviews_enabled' => filter_var(env('REVIEWS_ENABLED', true), FILTER_VALIDATE_BOOLEAN),

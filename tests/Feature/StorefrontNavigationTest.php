@@ -11,6 +11,14 @@ class StorefrontNavigationTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The store ships closed; these tests cover it when it is switched on.
+        config(['app.store_enabled' => true]);
+    }
+
     public function test_category_page_links_products_by_slug_and_the_link_resolves(): void
     {
         $category = Category::factory()->create();

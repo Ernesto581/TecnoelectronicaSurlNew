@@ -13,7 +13,7 @@
             <h2 class="text-xl font-bold text-gray-900 mt-8">3. Productos defectuosos</h2>
             <p class="text-gray-600 leading-relaxed">Si recibes un producto defectuoso, contáctanos dentro de las primeras 24 horas para coordinar el cambio o reembolso.</p>
             <h2 class="text-xl font-bold text-gray-900 mt-8">4. Proceso</h2>
-            <p class="text-gray-600 leading-relaxed">Para solicitar una devolución, contáctanos por WhatsApp al +53 50994365 y te guiaremos en el proceso.</p>
+            <p class="text-gray-600 leading-relaxed">Para solicitar una devolución, contáctanos por WhatsApp al +53 5090 1787 y te guiaremos en el proceso.</p>
         </div>
     </div>
 </div>

@@ -13,7 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'store' => \App\Http\Middleware\EnsureStoreEnabled::class,
         ]);
+
+        // Closed store pages must send guests to the home page, not to the login form.
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            prepend: \App\Http\Middleware\EnsureStoreEnabled::class,
+        );
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

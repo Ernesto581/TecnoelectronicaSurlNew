@@ -28,7 +28,7 @@
             </div>
             <h2 class="text-2xl font-display font-bold text-gray-900 mb-3">P&aacute;gina en mantenimiento</h2>
             <p class="text-gray-500 mb-8 leading-relaxed">Estamos trabajando en esta secci&oacute;n para ofrecerte la mejor experiencia. Vuelve pronto.</p>
-            <a href="https://wa.me/5350994365" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors">
+            <a href="https://wa.me/5350901787" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors">
                 <x-icon name="message-circle" class="w-5 h-5" />
                 Consultar por WhatsApp
             </a>

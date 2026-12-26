@@ -1,35 +1,23 @@
 @extends('layouts.app')
 
 @php
-    $wa = fn (string $text) => 'https://wa.me/5350994365?text=' . rawurlencode($text);
+    $wa = fn (string $text) => 'https://wa.me/5350901787?text=' . rawurlencode($text);
 
     // Repair ticket options. Symptom labels are the customer's words; `text` completes the WhatsApp sentence.
     $devices = [
-        ['id' => 'phone', 'label' => 'Teléfono', 'phrase' => 'mi teléfono', 'symptoms' => [
-            ['label' => 'Pantalla rota', 'text' => 'tiene la pantalla rota'],
-            ['label' => 'No carga', 'text' => 'no carga'],
-            ['label' => 'La batería dura poco', 'text' => 'la batería le dura poco'],
-            ['label' => 'Se mojó', 'text' => 'se mojó'],
+        ['id' => 'pc', 'label' => 'PC', 'phrase' => 'mi PC', 'symptoms' => [
             ['label' => 'No enciende', 'text' => 'no enciende'],
-        ]],
-        ['id' => 'laptop', 'label' => 'Laptop o PC', 'phrase' => 'mi laptop o PC', 'symptoms' => [
-            ['label' => 'No enciende', 'text' => 'no enciende'],
-            ['label' => 'Se calienta mucho', 'text' => 'se calienta mucho'],
             ['label' => 'Está muy lenta', 'text' => 'está muy lenta'],
-            ['label' => 'Falla el teclado', 'text' => 'le falla el teclado'],
-            ['label' => 'Pantalla dañada', 'text' => 'tiene la pantalla dañada'],
+            ['label' => 'Se calienta mucho', 'text' => 'se calienta mucho'],
+            ['label' => 'Se apaga sola', 'text' => 'se apaga sola'],
+            ['label' => 'No da imagen', 'text' => 'enciende pero no da imagen'],
         ]],
-        ['id' => 'tv', 'label' => 'Televisor', 'phrase' => 'mi televisor', 'symptoms' => [
-            ['label' => 'No enciende', 'text' => 'no enciende'],
-            ['label' => 'Enciende sin imagen', 'text' => 'enciende pero no da imagen'],
-            ['label' => 'No tiene sonido', 'text' => 'no tiene sonido'],
-            ['label' => 'Líneas en la pantalla', 'text' => 'tiene líneas en la pantalla'],
-        ]],
-        ['id' => 'other', 'label' => 'Otro equipo', 'phrase' => 'un equipo', 'symptoms' => [
-            ['label' => 'No enciende', 'text' => 'no enciende'],
-            ['label' => 'Falla a ratos', 'text' => 'falla a ratos'],
-            ['label' => 'Hace un ruido extraño', 'text' => 'hace un ruido extraño'],
-            ['label' => 'Otra falla', 'text' => 'tiene otra falla que les explico'],
+        ['id' => 'printer', 'label' => 'Impresora Epson EcoTank', 'phrase' => 'mi impresora Epson EcoTank', 'symptoms' => [
+            ['label' => 'No imprime', 'text' => 'no imprime'],
+            ['label' => 'Imprime con rayas', 'text' => 'imprime con rayas'],
+            ['label' => 'Colores incorrectos', 'text' => 'imprime con los colores incorrectos'],
+            ['label' => 'Se traba el papel', 'text' => 'se le traba el papel'],
+            ['label' => 'Marca un error', 'text' => 'marca un error'],
         ]],
     ];
     $defaultMessage = 'Hola, quiero reparar ' . $devices[0]['phrase'] . ': ' . $devices[0]['symptoms'][0]['text'] . '.';
@@ -40,6 +28,13 @@
         ['Te damos el precio', 'Te explicamos la falla y el costo. Sin tu visto bueno, no reparamos.'],
         ['Lo reparamos', 'Hacemos la reparación y probamos que todo funcione bien.'],
         ['Te lo llevas', 'Recoges tu equipo con la garantía de la reparación.'],
+    ];
+
+    $solarSteps = [
+        ['Estudiamos tu caso', 'Vemos cuánto consumes y dónde irían los paneles.'],
+        ['Diseñamos el sistema', 'Definimos los equipos y te damos el precio del proyecto.'],
+        ['Lo instalamos', 'Montamos y conectamos toda la instalación.'],
+        ['Te lo entregamos', 'Lo probamos y lo dejamos funcionando.'],
     ];
 
     $arrow = '<svg class="te-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
@@ -79,17 +74,16 @@
                 <div class="flex-[1_1_540px] min-w-0">
                     <h1 id="hero-title" class="te-rise te-rise-1 font-wide font-extrabold text-[clamp(2.5rem,6.4vw,5.5rem)] leading-[0.98] tracking-[-0.025em]">
                         <a href="#reparaciones" class="te-verb">Reparamos.{!! $arrow !!}</a>
-                        <a href="{{ route('store.index') }}" class="te-verb">Vendemos.{!! $arrow !!}</a>
-                        <a href="{{ route('sublimation') }}" class="te-verb">Sublimamos.{!! $arrow !!}</a>
+                        <a href="#solar" class="te-verb">Instalamos.{!! $arrow !!}</a>
                     </h1>
-                    <p class="te-rise te-rise-2 mt-[30px] max-w-[34em] text-[19px] leading-relaxed text-te-muted">Taller de reparación de equipos electrónicos, tienda de electrodomésticos y energía solar, y sublimación personalizada. Estamos en Santa Clara y llevamos tu pedido a domicilio.</p>
+                    <p class="te-rise te-rise-2 mt-[30px] max-w-[34em] text-[19px] leading-relaxed text-te-muted">Taller de reparación de PC e impresoras Epson EcoTank, y proyectos de paneles solares llave en mano. Estamos en Santa Clara.</p>
                     <div class="te-rise te-rise-3 mt-9 flex flex-wrap gap-3">
                         <a href="#orden" class="te-btn te-btn-go">Solicitar reparación</a>
-                        <a href="{{ route('store.index') }}" class="te-btn te-btn-line">Ver la tienda</a>
+                        <a href="#solar" class="te-btn te-btn-line">Quiero paneles solares</a>
                     </div>
                     <ul class="te-rise te-rise-4 mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-medium">
                         <li class="flex items-center gap-2"><x-icon name="shield-check" class="w-5 h-5 text-te-green-ink" />Reparación con garantía</li>
-                        <li class="flex items-center gap-2"><x-icon name="truck" class="w-5 h-5 text-te-green-ink" />Entrega a domicilio</li>
+                        <li class="flex items-center gap-2"><x-icon name="sun" class="w-5 h-5 text-te-green-ink" />Paneles solares llave en mano</li>
                         <li class="flex items-center gap-2"><x-icon name="map-pin" class="w-5 h-5 text-te-green-ink" />Calle Cuba 367, Santa Clara</li>
                     </ul>
                 </div>
@@ -160,7 +154,7 @@
         <div class="max-w-page mx-auto px-5 md:px-8 lg:px-12">
             <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-6 mb-[72px]">
                 <h2 id="reparaciones-title" class="max-w-[12em] font-wide font-extrabold text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] tracking-[-0.02em]">Tu equipo, de vuelta funcionando.</h2>
-                <p class="max-w-[30em] text-lg leading-relaxed text-te-muted">Reparamos teléfonos, laptops, televisores y otros equipos electrónicos. Antes de tocar nada, te decimos qué tiene y cuánto cuesta.</p>
+                <p class="max-w-[30em] text-lg leading-relaxed text-te-muted">Reparamos PC e impresoras Epson EcoTank. Antes de tocar nada, te decimos qué tiene y cuánto cuesta.</p>
             </div>
             <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-7 gap-y-11">
                 @foreach ($steps as [$title, $body])
@@ -178,86 +172,31 @@
         </div>
     </section>
 
-    {{-- Store doorway: the catalog itself lives on /tienda --}}
-    <section class="py-[120px]" aria-labelledby="tienda-title">
+    {{-- Turnkey solar projects --}}
+    <section id="solar" class="bg-te-dark text-te-ground py-[120px]" aria-labelledby="solar-title">
         <div class="max-w-page mx-auto px-5 md:px-8 lg:px-12">
-            <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-6 mb-12">
-                <div class="max-w-[640px]">
-                    <h2 id="tienda-title" class="font-wide font-extrabold text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] tracking-[-0.02em]">Equipos nuevos, con entrega a domicilio.</h2>
-                    <p class="mt-5 max-w-[34em] text-lg leading-relaxed text-te-muted">Electrodomésticos, línea blanca y energía solar. Mira precios en la tienda en línea o pregúntanos por WhatsApp.</p>
-                </div>
-                <a href="{{ route('store.index') }}" class="te-btn te-btn-line">
-                    Entrar a la tienda
-                    <x-icon name="arrow-right" class="w-[18px] h-[18px]" />
-                </a>
-            </div>
-
-            <div class="flex flex-wrap gap-5">
-                <article class="relative flex-[1.7_1_560px] min-w-0 flex flex-col-reverse sm:block sm:min-h-[580px] rounded-md overflow-hidden bg-[#1A2131]">
-                    <div class="relative z-10 p-7 sm:p-11 max-w-[440px]">
-                        <h3 class="font-wide font-extrabold text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05] tracking-[-0.015em] text-white">Electrodomésticos y línea blanca</h3>
-                        <p class="mt-3.5 mb-7 text-[17px] leading-relaxed text-[#C9D0DD]">Para la cocina, la lavandería y todo el hogar. Pregunta por modelos y precios.</p>
-                        <a href="{{ route('store.index') }}" class="te-btn te-btn-go">Ver productos</a>
-                    </div>
-                    <picture>
-                        <source media="(max-width: 640px)" srcset="/linea-blanca-y-electrodomesticos-mobile.webp">
-                        <img src="/linea-blanca-y-electrodomesticos.webp" alt="Refrigerador, lavadora, horno, microondas y aspiradora" loading="lazy" class="sm:absolute sm:inset-0 w-full h-60 sm:h-full object-cover object-[72%_60%]">
-                    </picture>
-                </article>
-                <div class="flex-[1_1_340px] min-w-0 flex flex-col gap-5">
-                    <a href="{{ route('store.index') }}" class="group flex flex-col flex-1 bg-white border border-te-line rounded-md overflow-hidden no-underline text-te-ink hover:border-te-ink transition-colors">
-                        <img src="/energia-solar-y-renovable-mobile.webp" alt="Paneles solares" loading="lazy" class="w-full h-[196px] object-cover">
-                        <div class="px-6 pt-[22px] pb-[26px]">
-                            <h3 class="font-wide text-[22px] font-extrabold leading-tight">Energía solar</h3>
-                            <p class="mt-2 text-base leading-relaxed text-te-muted">Paneles solares, inversores y baterías para reducir tus costos eléctricos.</p>
-                        </div>
-                    </a>
-                    <a href="{{ url('/servicio-domicilio') }}" class="group flex flex-col flex-1 bg-white border border-te-line rounded-md overflow-hidden no-underline text-te-ink hover:border-te-ink transition-colors">
-                        <img src="/domicilio.webp" alt="Entrega de un pedido a domicilio" loading="lazy" class="w-full h-[196px] object-cover">
-                        <div class="px-6 pt-[22px] pb-[26px]">
-                            <h3 class="font-wide text-[22px] font-extrabold leading-tight">Entrega a domicilio</h3>
-                            <p class="mt-2 text-base leading-relaxed text-te-muted">Compras en la tienda y te lo llevamos a casa en Santa Clara.</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            @if ($featuredProducts->isNotEmpty())
-                <div class="mt-20">
-                    <div class="flex flex-wrap items-baseline justify-between gap-4 mb-6">
-                        <h3 class="font-wide text-2xl font-extrabold">Lo más pedido</h3>
-                        <a href="{{ route('store.index') }}" class="text-base font-semibold text-te-green-ink underline underline-offset-4">Ver todos los productos</a>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        @foreach ($featuredProducts as $product)
-                            <x-product-card :product="$product" />
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-        </div>
-    </section>
-
-    {{-- Sublimation doorway: the full page lives on /sublimacion --}}
-    <section class="bg-te-dark text-te-ground py-[120px]" aria-labelledby="sublimacion-title">
-        <div class="max-w-page mx-auto px-5 md:px-8 lg:px-12">
-            <div class="flex flex-wrap items-center gap-16">
+            <div class="flex flex-wrap items-center gap-14">
                 <div class="flex-[1_1_420px] min-w-0">
-                    <h2 id="sublimacion-title" class="font-wide font-extrabold text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] tracking-[-0.02em]">Tu logo o tu foto, en tazas, termos y más.</h2>
-                    <p class="mt-5 max-w-[32em] text-lg leading-relaxed text-[#B9C0B3]">Personalizamos regalos y artículos promocionales con tu diseño. Para tu negocio, un cumpleaños o una fecha especial.</p>
-                    <div class="mt-10 flex flex-wrap gap-3">
-                        <a href="{{ route('sublimation') }}" class="te-btn te-btn-go">Ver sublimación</a>
-                        <a href="{{ $wa('Hola, quiero cotizar una sublimación personalizada.') }}" target="_blank" rel="noopener noreferrer" class="te-btn te-btn-dark">
-                            <x-icon name="message-circle" class="w-5 h-5" />
-                            Cotizar por WhatsApp
-                        </a>
-                    </div>
+                    <h2 id="solar-title" class="font-wide font-extrabold text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] tracking-[-0.02em]">Paneles solares, llave en mano.</h2>
+                    <p class="mt-5 mb-9 max-w-[32em] text-lg leading-relaxed text-[#B9C0B3]">Nos encargamos del proyecto completo, desde el estudio hasta la puesta en marcha. Tú recibes la instalación lista para usar.</p>
+                    <a href="{{ $wa('Hola, quiero consultar un proyecto de paneles solares llave en mano.') }}" target="_blank" rel="noopener noreferrer" class="te-btn te-btn-go">
+                        <x-icon name="message-circle" class="w-5 h-5" />
+                        Consultar mi proyecto
+                    </a>
                 </div>
-                <x-print-proof class="flex-[1.3_1_520px] min-w-0"
-                               src="/sublimacion-y-personalizados.webp"
-                               mobile-src="/sublimacion-y-personalizados-mobile.webp"
-                               alt="Taza, vaso térmico, pomo y caja con el logo de Tecnoelectronica" />
+                <picture class="flex-[1.3_1_480px] min-w-0">
+                    <source media="(max-width: 640px)" srcset="/energia-solar-y-renovable-mobile.webp">
+                    <img src="/energia-solar-y-renovable.webp" alt="Paneles solares instalados" loading="lazy" class="block w-full aspect-[16/10] object-cover rounded-md">
+                </picture>
             </div>
+            <ol class="mt-[72px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-10">
+                @foreach ($solarSteps as [$title, $body])
+                    <li class="pt-[22px] border-t-2 border-[#5A6155]">
+                        <h3 class="font-wide text-xl font-extrabold leading-tight"><span class="tabular text-te-green-soft mr-[.35em]">{{ $loop->iteration }}</span>{{ $title }}</h3>
+                        <p class="mt-2 text-base leading-relaxed text-te-dark-muted">{{ $body }}</p>
+                    </li>
+                @endforeach
+            </ol>
         </div>
     </section>
 
@@ -267,14 +206,17 @@
             <div class="flex flex-wrap items-stretch gap-14">
                 <div class="flex-[1_1_420px] min-w-0">
                     <h2 id="visitanos-title" class="font-wide font-extrabold text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] tracking-[-0.02em]">Pásate por el taller.</h2>
-                    <p class="mt-5 mb-10 max-w-[32em] text-lg leading-relaxed text-te-muted">Trae tu equipo, mira la tienda o encarga tu sublimación. También te atendemos por WhatsApp.</p>
+                    <p class="mt-5 mb-10 max-w-[32em] text-lg leading-relaxed text-te-muted">Trae tu PC o tu impresora a reparar, o cuéntanos tu proyecto solar. También te atendemos por WhatsApp.</p>
                     <dl class="grid grid-cols-[7.5rem_minmax(0,1fr)] border-t border-te-rule mb-10">
                         <dt class="py-[18px] border-b border-te-rule text-sm font-bold">Dirección</dt>
                         <dd class="py-[18px] border-b border-te-rule text-base leading-normal">Calle Cuba No. 367, Sur, entre Carretera Central y Serafín Sánchez. Santa Clara, Villa Clara.</dd>
                         <dt class="py-[18px] border-b border-te-rule text-sm font-bold">WhatsApp</dt>
                         <dd class="py-[18px] border-b border-te-rule text-base flex flex-wrap gap-x-5 gap-y-1 tabular">
-                            <a href="https://wa.me/5350994365" target="_blank" rel="noopener noreferrer" class="font-semibold text-te-green-ink underline-offset-4 hover:underline">+53 5099 4365</a>
-                            <a href="https://wa.me/5350927120" target="_blank" rel="noopener noreferrer" class="font-semibold text-te-green-ink underline-offset-4 hover:underline">+53 5092 7120</a>
+                            <a href="https://wa.me/5350901787" target="_blank" rel="noopener noreferrer" class="font-semibold text-te-green-ink underline-offset-4 hover:underline">+53 5090 1787</a>
+                        </dd>
+                        <dt class="py-[18px] border-b border-te-rule text-sm font-bold">Correo</dt>
+                        <dd class="py-[18px] border-b border-te-rule text-base">
+                            <a href="mailto:tecnoelectronicasurl@gmail.com" class="font-semibold text-te-green-ink underline-offset-4 hover:underline [overflow-wrap:anywhere]">tecnoelectronicasurl@gmail.com</a>
                         </dd>
                     </dl>
                     <a href="{{ $wa('Hola, Tecnoelectronica. Tengo una consulta.') }}" target="_blank" rel="noopener noreferrer" class="te-btn te-btn-go">
@@ -324,7 +266,7 @@
                 return 'Hola, quiero reparar ' + this.device.phrase + ': ' + symptom.text + '.';
             },
             get url() {
-                return 'https://wa.me/5350994365?text=' + encodeURIComponent(this.message);
+                return 'https://wa.me/5350901787?text=' + encodeURIComponent(this.message);
             },
             pickDevice(id) {
                 this.deviceId = id;

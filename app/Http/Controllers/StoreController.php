@@ -46,6 +46,7 @@ class StoreController extends Controller
             'badge' => $p->badge,
             'rating' => $p->rating,
             'reviews_count' => $p->reviews_count,
+            'stock' => $p->stock,
             'categoryName' => $p->category->name ?? 'General',
         ]);
 
